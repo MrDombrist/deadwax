@@ -3,60 +3,13 @@ import { Canvas, useFrame } from "@react-three/fiber";
 import type { MotionValue } from "motion/react";
 import { Component, Suspense, useMemo, useRef, type ReactNode } from "react";
 import * as THREE from "three";
+import { fitModel } from "./fit";
 
 const HEIGHT = 3.9; // guitar height in scene units
 
-/**
- * Sketchfab models come in any orientation and scale. Here we stand the guitar up:
- * longest side goes to Y, the wide end (body) goes down, the result is centred
- */
-function standUp(source: THREE.Object3D) {
-  const model = source.clone(true);
-  const inner = new THREE.Group();
-  inner.add(model);
-
-  const size = new THREE.Box3().setFromObject(inner).getSize(new THREE.Vector3());
-  if (size.x >= size.y && size.x >= size.z) inner.rotation.z = Math.PI / 2;
-  else if (size.z >= size.y && size.z >= size.x) inner.rotation.x = Math.PI / 2;
-  inner.updateMatrixWorld(true);
-
-  // which end is wider? the body must be at the bottom
-  const box = new THREE.Box3().setFromObject(inner);
-  const mid = (box.min.y + box.max.y) / 2;
-  let top = 0;
-  let bottom = 0;
-  const v = new THREE.Vector3();
-  inner.traverse((o) => {
-    const mesh = o as THREE.Mesh;
-    if (!mesh.isMesh) return;
-    const pos = mesh.geometry.attributes.position;
-    const step = Math.max(1, Math.floor(pos.count / 2000));
-    for (let i = 0; i < pos.count; i += step) {
-      v.fromBufferAttribute(pos, i).applyMatrix4(mesh.matrixWorld);
-      const w = Math.abs(v.x - (box.min.x + box.max.x) / 2);
-      if (v.y > mid) top = Math.max(top, w);
-      else bottom = Math.max(bottom, w);
-    }
-  });
-
-  const outer = new THREE.Group();
-  outer.add(inner);
-  if (top > bottom) outer.rotation.z = Math.PI;
-  outer.updateMatrixWorld(true);
-
-  const fitted = new THREE.Box3().setFromObject(outer);
-  const center = fitted.getCenter(new THREE.Vector3());
-  const k = HEIGHT / fitted.getSize(new THREE.Vector3()).y;
-  const wrap = new THREE.Group();
-  outer.position.copy(center).multiplyScalar(-1);
-  wrap.add(outer);
-  wrap.scale.setScalar(k);
-  return wrap;
-}
-
 function Guitar({ url, progress }: { url: string; progress?: MotionValue<number> }) {
   const { scene } = useGLTF(url);
-  const model = useMemo(() => standUp(scene), [scene]);
+  const model = useMemo(() => fitModel(scene, "stand", HEIGHT).root, [scene]);
   const spin = useRef<THREE.Group>(null!);
 
   useFrame((_, dt) => {
