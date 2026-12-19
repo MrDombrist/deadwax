@@ -7,6 +7,8 @@ export default defineConfig({
   server: {
     port: 5173,
     proxy: { "/api": "http://127.0.0.1:8000" },
+    // the builder imports the option catalog from backend/app/seed, one source for both sides
+    fs: { allow: [".."] },
   },
   build: {
     rollupOptions: {
