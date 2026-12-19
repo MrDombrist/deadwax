@@ -82,6 +82,14 @@ html.lenis body {
   .link {
     @apply text-xs font-medium tracking-[0.14em] uppercase text-brass;
   }
+  .field {
+    @apply w-full border-b border-line bg-transparent py-3 text-[15px] outline-none
+      transition-colors duration-300 placeholder:text-fg-2/60 focus:border-fg;
+  }
+  .btn:disabled,
+  .btn-ghost:disabled {
+    @apply cursor-wait opacity-50 hover:translate-y-0;
+  }
 }
 
 /* theme switch: new theme grows as a circle, see lib/theme.ts */

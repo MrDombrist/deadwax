@@ -1,11 +1,12 @@
 import { motion, useMotionValueEvent, useScroll } from "motion/react";
 import { useState } from "react";
 import { Link } from "react-router";
+import { openPanel, useStore } from "../lib/store";
 import { useTheme } from "../lib/theme";
 import { EASE } from "./Reveal";
 
 const NAV = [
-  { t: "Records", to: "/#crate" },
+  { t: "Records", to: "/records" },
   { t: "Turntables", to: "/builder/turntable" },
   { t: "Guitars", to: "/builder/electric" },
   { t: "Custom Shop", to: "/builder/electric" },
@@ -17,6 +18,8 @@ export function Header() {
   const [hidden, setHidden] = useState(false);
   const [solid, setSolid] = useState(false);
   const { theme, toggle } = useTheme();
+  const user = useStore((s) => s.user);
+  const count = useStore((s) => s.cart?.count ?? 0);
 
   // hide while reading down, come back on the first move up
   useMotionValueEvent(scrollY, "change", (y) => {
@@ -46,8 +49,10 @@ export function Header() {
             </Link>
           ))}
         </nav>
-        <div className="flex items-center gap-6 text-[13px]">
-          <button className="hidden text-fg-2 transition-colors hover:text-fg md:block">Search</button>
+        <div className="flex items-center gap-4 text-[13px] md:gap-6">
+          <button onClick={() => openPanel("search")} className="text-fg-2 transition-colors hover:text-fg">
+            Search
+          </button>
           <button
             aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}
             onClick={(e) => toggle({ x: e.clientX, y: e.clientY })}
@@ -55,9 +60,17 @@ export function Header() {
           >
             <span className="size-3 rounded-full bg-[linear-gradient(90deg,var(--fg)_50%,transparent_50%)] ring-1 ring-fg" />
           </button>
-          <button className="hidden md:block">Account</button>
-          <button>
-            Crate <span className="font-mono text-fg-2">(0)</span>
+          {user ? (
+            <Link to="/account" className="max-w-[10ch] truncate">
+              {user.display_name}
+            </Link>
+          ) : (
+            <button onClick={() => openPanel("auth")}>
+              Sign in
+            </button>
+          )}
+          <button onClick={() => openPanel("cart")}>
+            Crate <span className="font-mono text-fg-2">({count})</span>
           </button>
         </div>
       </div>

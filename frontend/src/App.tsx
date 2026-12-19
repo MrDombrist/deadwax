@@ -2,11 +2,25 @@ import { AnimatePresence, motion } from "motion/react";
 import { lazy, Suspense, useEffect } from "react";
 import { BrowserRouter, Route, Routes, useLocation } from "react-router";
 import { Header } from "./components/Header";
+import { Panels } from "./components/Panels";
 import { EASE } from "./components/Reveal";
 import { lenis, SmoothScroll } from "./lib/smooth-scroll";
+import { startSession } from "./lib/store";
 import Home from "./pages/Home";
 
 const Builder = lazy(() => import("./pages/Builder"));
+const Records = lazy(() => import("./pages/Records"));
+const Product = lazy(() => import("./pages/Product"));
+const Checkout = lazy(() => import("./pages/Checkout"));
+const Account = lazy(() => import("./pages/Account"));
+
+const ROUTES = [
+  ["/builder/:kind", Builder],
+  ["/records", Records],
+  ["/p/:slug", Product],
+  ["/checkout", Checkout],
+  ["/account", Account],
+] as const;
 
 /** new page comes in from under a curtain that lifts away */
 function Page({ children }: { children: React.ReactNode }) {
@@ -42,16 +56,19 @@ function Pages() {
             </Page>
           }
         />
-        <Route
-          path="/builder/:kind"
-          element={
-            <Page>
-              <Suspense fallback={null}>
-                <Builder />
-              </Suspense>
-            </Page>
-          }
-        />
+        {ROUTES.map(([path, C]) => (
+          <Route
+            key={path}
+            path={path}
+            element={
+              <Page>
+                <Suspense fallback={null}>
+                  <C />
+                </Suspense>
+              </Page>
+            }
+          />
+        ))}
         <Route
           path="*"
           element={
@@ -66,12 +83,14 @@ function Pages() {
 }
 
 export default function App() {
+  useEffect(startSession, []);
   return (
     <BrowserRouter>
       <SmoothScroll>
         <div className="grain" aria-hidden />
         <Header />
         <Pages />
+        <Panels />
       </SmoothScroll>
     </BrowserRouter>
   );
