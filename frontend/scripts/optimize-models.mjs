@@ -29,10 +29,13 @@ for (const [slot, folder] of Object.entries(SLOTS)) {
     continue;
   }
   const dst = join(OUT, `${slot}.glb`);
-  // meshopt keeps geometry small, webp at 2k is enough for a viewer, weld + simplify drop hidden detail
+  // meshopt keeps geometry small, webp at 2k is enough for a viewer, weld + simplify drop hidden detail.
+  // join, flatten, instance and palette stay off: they merge parts and materials, and the builder
+  // needs named parts (pickups, body) and separate materials to switch and recolor them
+  const keepParts = ["--join", "false", "--flatten", "false", "--instance", "false", "--palette", "false"];
   execFileSync(
     "npx",
-    ["gltf-transform", "optimize", src, dst, "--compress", "meshopt", "--texture-compress", "webp", "--texture-size", "2048"],
+    ["gltf-transform", "optimize", src, dst, "--compress", "meshopt", "--texture-compress", "webp", "--texture-size", "2048", ...keepParts],
     { stdio: "inherit", shell: true },
   );
   console.log(`${slot}: ${(statSync(dst).size / 1e6).toFixed(1)} MB`);
