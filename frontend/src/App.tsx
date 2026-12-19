@@ -13,6 +13,7 @@ const Records = lazy(() => import("./pages/Records"));
 const Product = lazy(() => import("./pages/Product"));
 const Checkout = lazy(() => import("./pages/Checkout"));
 const Account = lazy(() => import("./pages/Account"));
+const Journal = lazy(() => import("./pages/Journal"));
 
 const ROUTES = [
   ["/builder/:kind", Builder],
@@ -20,6 +21,8 @@ const ROUTES = [
   ["/p/:slug", Product],
   ["/checkout", Checkout],
   ["/account", Account],
+  ["/journal", Journal],
+  ["/journal/:slug", Journal],
 ] as const;
 
 /** new page comes in from under a curtain that lifts away */

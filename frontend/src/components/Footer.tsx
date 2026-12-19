@@ -1,7 +1,9 @@
+import { Link } from "react-router";
+
 const COLS = [
-  { t: "Shop", l: ["Records", "Turntables", "Guitars", "Furniture", "Gift cards"] },
-  { t: "Custom Shop", l: ["Turntable builder", "Guitar builder", "Saved builds", "Lead times"] },
-  { t: "Help", l: ["Grading guide", "Shipping", "Returns", "Contact"] },
+  { t: "Shop", l: [["Records", "/records?kind=record"], ["Turntables", "/records?kind=turntable"], ["Guitars", "/records?kind=guitar"]] },
+  { t: "Custom Shop", l: [["Turntable builder", "/builder/turntable"], ["Guitar builder", "/builder/electric"], ["Saved builds", "/account"]] },
+  { t: "The Groove", l: [["Grading guide", "/journal/how-we-grade"], ["Belt or direct", "/journal/belt-or-direct-drive"], ["All stories", "/journal"]] },
 ];
 
 /** the page slides up and uncovers the footer that was waiting underneath */
@@ -17,11 +19,11 @@ export function Footer() {
             <div key={c.t}>
               <p className="mb-4 text-[11px] tracking-[0.18em] uppercase opacity-50">{c.t}</p>
               <ul className="space-y-2 text-sm">
-                {c.l.map((x) => (
+                {c.l.map(([x, to]) => (
                   <li key={x}>
-                    <a href="#" className="opacity-80 transition-opacity hover:opacity-100">
+                    <Link to={to} className="opacity-80 transition-opacity hover:opacity-100">
                       {x}
-                    </a>
+                    </Link>
                   </li>
                 ))}
               </ul>

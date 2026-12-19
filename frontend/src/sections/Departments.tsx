@@ -1,16 +1,12 @@
 import { Link } from "react-router";
-import { FadeUp, Lines, Unfold } from "../components/Reveal";
-import { coverUrl, fresh, renders } from "../data/demo";
+import { Lines, Unfold } from "../components/Reveal";
+import { renders } from "../data/demo";
+import { POSTS } from "../data/journal";
+import { PostCard } from "../pages/Journal";
 
 const TILES = [
   { t: "Turntables", d: "Belt and direct drive, built to order", img: renders.turntable, to: "/builder/turntable" },
   { t: "Acoustic guitars", d: "Dreadnought and concert bodies, solid tops", img: renders.acoustic, to: "/builder/acoustic" },
-];
-
-const POSTS = [
-  { k: "Interview", t: "Donuts at 20: why 31 tracks still feel unfinished on purpose", r: fresh[3] },
-  { k: "Guide", t: "Belt or direct drive: what actually changes in your room", r: fresh[9] },
-  { k: "Grading", t: "NM, VG+, VG: how we grade every record, step by step", r: fresh[8] },
 ];
 
 export function Departments() {
@@ -41,26 +37,13 @@ export function Departments() {
               <Lines lines={["The Groove"]} />
             </h2>
           </div>
-          <a href="#" className="link">
+          <Link to="/journal" className="link">
             All stories →
-          </a>
+          </Link>
         </div>
         <div className="grid gap-10 md:grid-cols-3">
           {POSTS.map((p, i) => (
-            <FadeUp key={p.t} delay={i * 0.1}>
-              <a href="#" className="group block">
-                <div className="aspect-[4/3] overflow-hidden bg-bg-2">
-                  <img
-                    src={coverUrl(p.r.mbid)}
-                    alt=""
-                    loading="lazy"
-                    className="h-full w-full object-cover grayscale transition-[transform,filter] duration-[1200ms] ease-out-expo group-hover:scale-105 group-hover:grayscale-0"
-                  />
-                </div>
-                <p className="eyebrow mt-6">{p.k}</p>
-                <p className="mt-3 text-xl leading-snug font-light tracking-[-0.01em]">{p.t}</p>
-              </a>
-            </FadeUp>
+            <PostCard key={p.slug} p={p} delay={i * 0.1} />
           ))}
         </div>
       </div>

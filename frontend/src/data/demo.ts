@@ -26,9 +26,8 @@ export const fresh: DemoRecord[] = [
   { mbid: "aa997ea0-2936-40bd-884d-3af8a0e064dc", title: "Random Access Memories", artist: "Daft Punk", year: 2013, format: "2×LP", grade: "NM", price: 52, label: "#1a1a1a" },
 ];
 
-const SK = "https://media.sketchfab.com/models/";
-// previews of the CC-BY models used in the custom shop, see docs/3d-models.md
+// studio renders of our own 3d models, made from the same files the builder loads
 export const renders = {
-  turntable: SK + "201817db6b0d45c29ead1b3b65b33b94/thumbnails/e15f1e5d2ce7483aa14e5f675d10c1ef/f3342568c3414a05a6d40a9cac94b6b2.jpeg",
-  acoustic: SK + "044df4afd5bf442d8b0d71d80837557b/thumbnails/5c14da333815479bb071cf5339b5e128/02de20c46fae4178b6b25a001bcf1549.jpeg",
+  turntable: "/products/tile-turntable.webp",
+  acoustic: "/products/tile-acoustic.webp",
 };

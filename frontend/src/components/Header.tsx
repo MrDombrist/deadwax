@@ -10,7 +10,7 @@ const NAV = [
   { t: "Turntables", to: "/builder/turntable" },
   { t: "Guitars", to: "/builder/electric" },
   { t: "Custom Shop", to: "/builder/electric" },
-  { t: "Journal", to: "/" },
+  { t: "Journal", to: "/journal" },
 ];
 
 export function Header() {
