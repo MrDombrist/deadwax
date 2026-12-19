@@ -1,0 +1,176 @@
+{
+  "models": [
+    {
+      "code": "electric",
+      "kind": "electric",
+      "name": "Electric guitar",
+      "description": "Three body shapes, solid wood or laminate, eight finishes",
+      "base_price_cents": 89000,
+      "base_lead_days": 28,
+      "groups": [
+        {
+          "code": "body",
+          "name": "Body shape",
+          "options": [
+            { "code": "singlecut", "name": "Single-cut", "description": "Thick carved body, long sustain", "price_delta_cents": 0, "lead_delta_days": 0, "is_default": true, "viewer": { "model": "electric-singlecut" } },
+            { "code": "offset", "name": "Offset", "description": "Contoured, light, comfortable standing", "price_delta_cents": 0, "lead_delta_days": 0, "viewer": { "model": "electric-offset" } },
+            { "code": "doublecut", "name": "Double-cut", "description": "Thin horns, all frets in reach", "price_delta_cents": 6000, "lead_delta_days": 3, "viewer": { "model": "electric-doublecut" } }
+          ]
+        },
+        {
+          "code": "wood",
+          "name": "Body wood",
+          "options": [
+            { "code": "solid", "name": "Solid wood, satin", "description": "One-piece mahogany or alder, grain stays visible", "price_delta_cents": 32000, "lead_delta_days": 10, "is_default": true, "viewer": { "grain": true, "roughness": 0.42 } },
+            { "code": "laminate", "name": "Laminate, gloss paint", "description": "Layered wood under opaque polyurethane", "price_delta_cents": 0, "lead_delta_days": 0, "viewer": { "grain": false, "roughness": 0.12 } }
+          ]
+        },
+        {
+          "code": "finish",
+          "name": "Finish",
+          "options": [
+            { "code": "factory", "name": "Factory burst", "price_delta_cents": 0, "lead_delta_days": 0, "is_default": true, "viewer": { "color": null } },
+            { "code": "ebony", "name": "Ebony", "price_delta_cents": 0, "lead_delta_days": 0, "viewer": { "color": "#17130f" } },
+            { "code": "olympic-white", "name": "Olympic white", "price_delta_cents": 4000, "lead_delta_days": 2, "viewer": { "color": "#e8e2d2" } },
+            { "code": "pelham-blue", "name": "Pelham blue", "price_delta_cents": 4000, "lead_delta_days": 2, "viewer": { "color": "#5b8aa3" } },
+            { "code": "seafoam", "name": "Seafoam green", "price_delta_cents": 4000, "lead_delta_days": 2, "viewer": { "color": "#9cc8b2" } },
+            { "code": "tv-yellow", "name": "TV yellow", "price_delta_cents": 4000, "lead_delta_days": 2, "viewer": { "color": "#d8bf62" } },
+            { "code": "candy-red", "name": "Candy apple red", "price_delta_cents": 4000, "lead_delta_days": 2, "viewer": { "color": "#a1141b" } },
+            { "code": "oxblood", "name": "Oxblood", "price_delta_cents": 4000, "lead_delta_days": 2, "viewer": { "color": "#4b1418" } }
+          ]
+        },
+        {
+          "code": "pickups",
+          "name": "Pickups",
+          "options": [
+            { "code": "hh", "name": "Two humbuckers", "description": "Warm, thick, no hum", "price_delta_cents": 0, "lead_delta_days": 0, "is_default": true, "viewer": { "pickups": "hh" } },
+            { "code": "p90", "name": "Two P-90 single coils", "description": "Raw, bright, a bit of hum", "price_delta_cents": 9000, "lead_delta_days": 4, "viewer": { "pickups": "p90" } },
+            { "code": "sss", "name": "Three single coils", "description": "Glassy, five-way switching", "price_delta_cents": 0, "lead_delta_days": 0, "viewer": { "pickups": "sss" } }
+          ]
+        },
+        {
+          "code": "bridge",
+          "name": "Bridge",
+          "options": [
+            { "code": "fixed", "name": "Fixed bridge", "description": "Tune-o-matic and stop tailpiece, stays in tune", "price_delta_cents": 0, "lead_delta_days": 0, "is_default": true, "viewer": {} },
+            { "code": "tremolo", "name": "Tremolo", "description": "Vintage synchronized vibrato, bends the chord", "price_delta_cents": 0, "lead_delta_days": 0, "viewer": {} }
+          ]
+        },
+        {
+          "code": "hardware",
+          "name": "Hardware",
+          "options": [
+            { "code": "nickel", "name": "Nickel", "price_delta_cents": 0, "lead_delta_days": 0, "is_default": true, "viewer": { "metal": null } },
+            { "code": "gold", "name": "Gold", "price_delta_cents": 6000, "lead_delta_days": 3, "viewer": { "metal": "#e2b25c" } },
+            { "code": "black", "name": "Black chrome", "price_delta_cents": 4000, "lead_delta_days": 3, "viewer": { "metal": "#3a3a3c" } }
+          ]
+        }
+      ],
+      "rules": [
+        { "kind": "requires", "group_code": "body", "option_code": "offset", "target_group_code": "pickups", "target_option_code": "sss", "message": "The offset body is routed for three single coils" },
+        { "kind": "requires", "group_code": "body", "option_code": "offset", "target_group_code": "bridge", "target_option_code": "tremolo", "message": "The offset body has a tremolo cavity" },
+        { "kind": "excludes", "group_code": "body", "option_code": "singlecut", "target_group_code": "pickups", "target_option_code": "sss", "message": "Single-cut bodies are routed for two pickups" },
+        { "kind": "requires", "group_code": "body", "option_code": "singlecut", "target_group_code": "bridge", "target_option_code": "fixed", "message": "A carved top has no room for a tremolo cavity" },
+        { "kind": "requires", "group_code": "body", "option_code": "doublecut", "target_group_code": "pickups", "target_option_code": "hh", "message": "This double-cut is built with humbuckers only" },
+        { "kind": "requires", "group_code": "body", "option_code": "doublecut", "target_group_code": "bridge", "target_option_code": "fixed", "message": "This double-cut comes with a fixed bridge" },
+        { "kind": "excludes", "group_code": "wood", "option_code": "laminate", "target_group_code": "finish", "target_option_code": "factory", "message": "A burst needs visible grain, laminate bodies are painted solid" }
+      ]
+    },
+    {
+      "code": "acoustic",
+      "kind": "acoustic",
+      "name": "Acoustic guitar",
+      "description": "Dreadnought or concert body, solid or laminate top",
+      "base_price_cents": 64000,
+      "base_lead_days": 35,
+      "groups": [
+        {
+          "code": "body",
+          "name": "Body shape",
+          "options": [
+            { "code": "dreadnought", "name": "Dreadnought", "description": "Big body, loud, strong bass for strumming", "price_delta_cents": 0, "lead_delta_days": 0, "is_default": true, "viewer": { "model": "acoustic-dreadnought" } },
+            { "code": "concert", "name": "Concert", "description": "Smaller waist, balanced, good for fingerstyle", "price_delta_cents": 0, "lead_delta_days": 0, "viewer": { "model": "acoustic-concert" } }
+          ]
+        },
+        {
+          "code": "top",
+          "name": "Top",
+          "options": [
+            { "code": "solid", "name": "Solid spruce", "description": "One piece of wood, opens up with years of playing", "price_delta_cents": 18000, "lead_delta_days": 7, "is_default": true, "viewer": { "grain": true, "roughness": 0.38 } },
+            { "code": "laminate", "name": "Laminate, painted", "description": "Stable in any weather, cheaper, quieter", "price_delta_cents": 0, "lead_delta_days": 0, "viewer": { "grain": false, "roughness": 0.14 } }
+          ]
+        },
+        {
+          "code": "finish",
+          "name": "Finish",
+          "options": [
+            { "code": "factory", "name": "Natural", "price_delta_cents": 0, "lead_delta_days": 0, "is_default": true, "viewer": { "color": null } },
+            { "code": "tobacco", "name": "Tobacco", "price_delta_cents": 3000, "lead_delta_days": 2, "viewer": { "color": "#5a3518" } },
+            { "code": "black", "name": "Black", "price_delta_cents": 3000, "lead_delta_days": 2, "viewer": { "color": "#141210" } },
+            { "code": "cream", "name": "Cream", "price_delta_cents": 3000, "lead_delta_days": 2, "viewer": { "color": "#e6dcc4" } }
+          ]
+        },
+        {
+          "code": "electronics",
+          "name": "Electronics",
+          "options": [
+            { "code": "none", "name": "Pure acoustic", "price_delta_cents": 0, "lead_delta_days": 0, "is_default": true, "viewer": {} },
+            { "code": "piezo", "name": "Under-saddle piezo", "description": "Plug into an amp or a PA", "price_delta_cents": 12000, "lead_delta_days": 2, "viewer": {} }
+          ]
+        }
+      ],
+      "rules": [
+        { "kind": "excludes", "group_code": "top", "option_code": "laminate", "target_group_code": "finish", "target_option_code": "factory", "message": "A natural finish shows the grain, laminate tops are painted" }
+      ]
+    },
+    {
+      "code": "turntable",
+      "kind": "turntable",
+      "name": "Turntable",
+      "description": "Belt or direct drive, set up with a cartridge of your choice",
+      "base_price_cents": 42000,
+      "base_lead_days": 14,
+      "groups": [
+        {
+          "code": "drive",
+          "name": "Drive",
+          "options": [
+            { "code": "belt", "name": "Belt drive", "description": "Motor is isolated from the platter, very quiet", "price_delta_cents": 0, "lead_delta_days": 0, "is_default": true, "viewer": { "model": "turntable-belt" } },
+            { "code": "direct", "name": "Direct drive", "description": "High torque, stable speed, made for DJs", "price_delta_cents": 26000, "lead_delta_days": 0, "viewer": { "model": "turntable-direct" } },
+            { "code": "direct-pro", "name": "Direct drive, pro", "description": "Heavy chassis, low vibration, studio reference", "price_delta_cents": 48000, "lead_delta_days": 5, "viewer": { "model": "turntable-hero" } }
+          ]
+        },
+        {
+          "code": "cartridge",
+          "name": "Cartridge",
+          "options": [
+            { "code": "at-vm95e", "name": "Audio-Technica VM95E", "description": "Elliptical stylus, honest all-rounder", "price_delta_cents": 0, "lead_delta_days": 0, "is_default": true, "viewer": {} },
+            { "code": "2m-blue", "name": "Ortofon 2M Blue", "description": "More detail, wider stage", "price_delta_cents": 21000, "lead_delta_days": 0, "viewer": {} },
+            { "code": "concorde", "name": "Ortofon Concorde Club", "description": "DJ cartridge, survives scratching", "price_delta_cents": 14000, "lead_delta_days": 0, "viewer": {} }
+          ]
+        },
+        {
+          "code": "mat",
+          "name": "Platter mat",
+          "options": [
+            { "code": "felt", "name": "Felt", "price_delta_cents": 0, "lead_delta_days": 0, "is_default": true, "viewer": {} },
+            { "code": "cork", "name": "Cork", "price_delta_cents": 2500, "lead_delta_days": 0, "viewer": {} },
+            { "code": "slipmat", "name": "Slipmat", "price_delta_cents": 1500, "lead_delta_days": 0, "viewer": {} }
+          ]
+        },
+        {
+          "code": "cover",
+          "name": "Dust cover",
+          "options": [
+            { "code": "yes", "name": "With dust cover", "price_delta_cents": 0, "lead_delta_days": 0, "is_default": true, "viewer": {} },
+            { "code": "no", "name": "Without", "price_delta_cents": -3000, "lead_delta_days": 0, "viewer": {} }
+          ]
+        }
+      ],
+      "rules": [
+        { "kind": "excludes", "group_code": "drive", "option_code": "belt", "target_group_code": "cartridge", "target_option_code": "concorde", "message": "A belt drive deck is not made for scratching" },
+        { "kind": "excludes", "group_code": "drive", "option_code": "belt", "target_group_code": "mat", "target_option_code": "slipmat", "message": "Slipmats are for DJ decks, belt drive gets felt or cork" }
+      ]
+    }
+  ]
+}
