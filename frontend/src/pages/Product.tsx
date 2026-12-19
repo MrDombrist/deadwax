@@ -170,14 +170,22 @@ export default function Product() {
 
       <div className="grid gap-16 md:grid-cols-[1.1fr_1fr]">
         {/* sleeve with the disc half out, the label colour is the same as on the shelf */}
-        <div className="group relative aspect-square md:sticky md:top-24 md:self-start">
+        {/* the box is wider than tall, so the disc stays inside the column and never runs into the text,
+            and on a short screen the whole thing still fits under the header */}
+        <div
+          className={`group relative w-full md:sticky md:top-24 md:self-start ${
+            rec
+              ? "aspect-[25/18] md:w-[min(100%,calc((100vh-8rem)*25/18))]"
+              : "aspect-square md:w-[min(100%,calc(100vh-8rem))]"
+          }`}
+        >
           {rec && (
             <div
-              className="vinyl-css absolute inset-[3%] translate-x-[22%] rounded-full transition-transform duration-[1200ms] ease-out-expo group-hover:translate-x-[34%] group-hover:rotate-[200deg]"
+              className="vinyl-css absolute top-[2%] left-[2%] aspect-square w-[68%] translate-x-[34%] rounded-full transition-transform duration-[1200ms] ease-out-expo group-hover:translate-x-[42%] group-hover:rotate-[200deg]"
               style={{ "--lbl": labelColor(p.slug) } as CSSProperties}
             />
           )}
-          <div className={`relative z-10 h-full ${rec ? "w-[86%]" : "w-full"}`}>
+          <div className={`relative z-10 aspect-square ${rec ? "w-[72%]" : "w-full"}`}>
             <Cover src={p.image_url} alt={p.title} className={`h-full w-full ${rec ? "sleeve" : ""}`} />
           </div>
         </div>
