@@ -39,7 +39,7 @@ A full stack shop with a 3D Custom Shop, built on FastAPI, SQLAlchemy 2, Postgre
 - [How the Custom Shop works](#how-the-custom-shop-works)
 - [Security](#security)
 - [Tests](#tests)
-- [Deploy: Vercel + Neon, free and always on](#deploy-vercel--neon-free-and-always-on)
+- [Deployment](#deployment)
 - [Project layout](#project-layout)
 - [Credits](#credits)
 
@@ -305,41 +305,12 @@ poetry run alembic check    # models and migrations agree
 
 Some of what is covered: lockout and its doubling, refresh rotation and reuse, forged and `alg=none` tokens, SQL injection looking search input, two buyers racing for the last copy with `asyncio.gather`, price tampering in the configurator, someone else's order, build and review, every admin route for a customer and for nobody, the order status machine, rate limits and the body limit.
 
-## Deploy: Vercel + Neon, free and always on
+## Deployment
 
-Two Vercel projects from this one repository, one Neon database. Free plans, nothing sleeps: Vercel functions start on request, Neon wakes in well under a second. Secrets live only in the Vercel and Neon dashboards.
-
-**1. Neon.** Create a project with Postgres 16. Copy two connection strings: the **pooled** one (host has `-pooler`) and the **direct** one.
-
-**2. Schema and data.** From your machine, with the direct string pasted into your own terminal:
-
-```powershell
-cd backend
-$env:DW_DATABASE_URL = "<direct connection string from Neon>"
-poetry run alembic upgrade head
-poetry run python -m app.seed
-poetry run python -m app.cli create-admin you@example.com
-Remove-Item Env:DW_DATABASE_URL
-```
-
-The app turns Neon's `postgresql://…?sslmode=require` into the asyncpg form by itself.
-
-**3. API project** on Vercel: import the repo, root directory `backend`, framework *FastAPI*, project name `deadwax-shop-api`. Environment variables:
-
-| Name | Value |
-|---|---|
-| `DW_ENV` | `production` |
-| `DW_DATABASE_URL` | the **pooled** Neon string |
-| `DW_DB_SERVERLESS` | `true` (no local pool, unique prepared statement names for the pooler) |
-| `DW_JWT_SECRET` | output of `python -c "import secrets; print(secrets.token_urlsafe(48))"`, the app refuses to start without a real one |
-| `DW_TRUST_PROXY` | `true` |
-| `DW_CORS_ORIGINS` | `["https://deadwax-shop.vercel.app"]` |
-
-The entrypoint `app.main:app` and Python 3.12 come from `pyproject.toml` and `.python-version`.
-
-**4. Site project** on Vercel: import the same repo again, root directory `frontend`, framework *Vite*, project name `deadwax-shop`. Keep *Include files outside the root directory* on, the builder reads the catalog from `backend/`. `frontend/vercel.json` proxies `/api/*` to the API project and sends every other path to the SPA. If your API project got another domain, change it there.
-
-**5. Check.** `https://deadwax-shop.vercel.app/api/v1/health` should answer `{"status":"ok","database":true}`.
+The live demo runs on free plans that never sleep: the site is static on the Vercel CDN,
+the API is one Vercel Python function, the data lives in Neon serverless PostgreSQL 16.
+The site proxies `/api`, so for the browser both are one origin. Secrets exist only as
+environment variables of the hosts, the repository has none.
 
 ## Project layout
 
