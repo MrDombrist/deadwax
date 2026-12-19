@@ -1,31 +1,75 @@
 import { motion, useMotionValue, useScroll, useSpring } from "motion/react";
 import { useEffect, useRef, type CSSProperties, type MouseEvent, type PointerEvent, type RefObject } from "react";
+import { Link } from "react-router";
 import { Lines } from "../components/Reveal";
-import { coverUrl, fresh, type DemoRecord } from "../data/demo";
+import { coverUrl, fresh } from "../data/demo";
+import { euro } from "../lib/api";
+import type { Page, ProductCard } from "../lib/types";
+import { labelColor, useApi } from "../lib/useApi";
 
-function RecordCard({ r }: { r: DemoRecord }) {
+type ShelfRecord = {
+  key: string;
+  to: string;
+  title: string;
+  artist: string;
+  year: number | null;
+  grade: string | null;
+  price: string;
+  cover: string | null;
+  label: string;
+  soldOut: boolean;
+};
+
+const fromApi = (p: ProductCard): ShelfRecord => ({
+  key: p.id,
+  to: `/p/${p.slug}`,
+  title: p.title,
+  artist: p.artist ?? "",
+  year: p.year,
+  grade: p.grade,
+  price: euro(p.price_cents),
+  cover: p.image_url,
+  label: labelColor(p.slug),
+  soldOut: !p.in_stock,
+});
+
+// shown when the API is not running, so the page still looks alive
+const demo: ShelfRecord[] = fresh.map((r) => ({
+  key: r.mbid,
+  to: "/records",
+  title: r.title,
+  artist: r.artist,
+  year: r.year,
+  grade: r.grade,
+  price: `€${r.price}`,
+  cover: coverUrl(r.mbid),
+  label: r.label,
+  soldOut: false,
+}));
+
+function RecordCard({ r }: { r: ShelfRecord }) {
   const rx = useMotionValue(0);
   const ry = useMotionValue(0);
   const sx = useSpring(rx, { stiffness: 160, damping: 18 });
   const sy = useSpring(ry, { stiffness: 160, damping: 18 });
 
-  const onMove = (e: PointerEvent<HTMLAnchorElement>) => {
+  const onMove = (e: PointerEvent<HTMLDivElement>) => {
     const b = e.currentTarget.getBoundingClientRect();
     ry.set(((e.clientX - b.left) / b.width - 0.5) * 14);
     rx.set(-((e.clientY - b.top) / b.height - 0.5) * 10);
   };
 
   return (
-    <motion.a
-      href="#"
+    <motion.div
       onPointerMove={onMove}
       onPointerLeave={() => {
         rx.set(0);
         ry.set(0);
       }}
       style={{ rotateX: sx, rotateY: sy, transformPerspective: 1000 }}
-      className="group block w-[72vw] shrink-0 sm:w-[340px] md:w-[380px]"
+      className="group w-[72vw] shrink-0 sm:w-[340px] md:w-[380px]"
     >
+      <Link to={r.to} draggable={false} className="block">
       <div className="relative aspect-square">
         {/* the disc lives inside the sleeve and comes up on hover */}
         <div
@@ -33,7 +77,9 @@ function RecordCard({ r }: { r: DemoRecord }) {
           style={{ "--lbl": r.label } as CSSProperties}
         />
         <div className="sleeve relative z-10 h-full w-full">
-          <img src={coverUrl(r.mbid)} alt={`${r.artist} — ${r.title}`} className="h-full w-full object-cover" loading="lazy" draggable={false} />
+          {r.cover && (
+            <img src={r.cover} alt={`${r.artist} — ${r.title}`} className="h-full w-full object-cover" loading="lazy" draggable={false} />
+          )}
         </div>
       </div>
       <div className="mt-6 flex items-start justify-between gap-4">
@@ -43,12 +89,14 @@ function RecordCard({ r }: { r: DemoRecord }) {
             {r.artist} · {r.year}
           </p>
         </div>
-        <p className="text-[15px]">€{r.price}</p>
+        <p className="text-[15px]">{r.price}</p>
       </div>
       <p className="mt-3 font-mono text-[11px] text-fg-2">
-        {r.format} · MEDIA {r.grade}
+        LP{r.grade ? ` · MEDIA ${r.grade}` : ""}
+        {r.soldOut && <span className="ml-2 text-brass">· SOLD OUT</span>}
       </p>
-    </motion.a>
+      </Link>
+    </motion.div>
   );
 }
 
@@ -148,6 +196,8 @@ export function Crate() {
   const track = useRef<HTMLDivElement>(null);
   const { onClickCapture, step } = useShelfScroll(track);
   const { scrollXProgress } = useScroll({ container: track });
+  const { data, error } = useApi<Page<ProductCard>>("/products", { kind: "record", sort: "newest", size: 12 });
+  const shelf = data ? data.items.map(fromApi) : error ? demo : [];
 
   return (
     <section
@@ -185,12 +235,20 @@ export function Crate() {
         onClickCapture={onClickCapture}
         className="no-scrollbar flex cursor-grab gap-10 overflow-x-auto px-6 pt-[8vh] pb-4 select-none active:cursor-grabbing md:gap-14 md:px-10"
       >
-        {fresh.map((r) => (
-          <RecordCard key={r.mbid} r={r} />
+        {shelf.length === 0 &&
+          Array.from({ length: 5 }, (_, i) => (
+            <div key={i} className="aspect-square w-[72vw] shrink-0 animate-pulse bg-bg-2 sm:w-[340px] md:w-[380px]" />
+          ))}
+        {shelf.map((r) => (
+          <RecordCard key={r.key} r={r} />
         ))}
-        <a href="#" className="flex w-[300px] shrink-0 items-center justify-center border border-line text-sm transition-colors hover:border-fg">
-          All 2 400 records →
-        </a>
+        <Link
+          to="/records"
+          draggable={false}
+          className="flex w-[300px] shrink-0 items-center justify-center border border-line text-sm transition-colors hover:border-fg"
+        >
+          {data ? `All ${data.total} records →` : "All records →"}
+        </Link>
       </div>
     </section>
   );
