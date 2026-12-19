@@ -22,10 +22,10 @@ browser ──► CDN / host (TLS, HSTS) ──► FastAPI
 | Threat | Where it is handled | How |
 |---|---|---|
 | SQL injection | `app/db`, every repository | Only SQLAlchemy ORM / Core with bound params. No `text()` with f-strings. Ruff rules `S608` (bandit) fail the build if string-built SQL appears. Sort fields come from an allowlist, never from raw input |
-| Search abuse | `app/services/search.py` | User text goes only into `websearch_to_tsquery` and `similarity()` as bound params, so tsquery syntax errors and injection are impossible. Query length capped at 120 chars, `statement_timeout` 2 s |
+| Search abuse | `app/services/catalog.py` | User text goes only into `websearch_to_tsquery` and `similarity()` as bound params, so tsquery syntax errors and injection are impossible. Query length capped at 120 chars, `statement_timeout` 2 s |
 | Brute force on login | `app/security/ratelimit.py`, `app/services/auth.py` | Two counters: per IP (20 req / min on auth routes) and per account (5 failed logins then 15 min lockout, doubles on repeat). Answer is `429` with `Retry-After` |
 | Credential stuffing | `app/services/auth.py` | Same generic error for wrong email and wrong password. For an unknown email we still verify against a dummy Argon2 hash, so response time does not leak who is registered |
-| Weak passwords | `app/schemas/auth.py` | Min 10 chars, must not be in the bundled top common passwords list, must not contain the email |
+| Weak passwords | `app/security/passwords.py` | Min 10 chars, must not be in the bundled top common passwords list, must not contain the email |
 | Password storage | `app/security/passwords.py` | Argon2id (pwdlib), automatic rehash when parameters change |
 | Stolen tokens | `app/security/tokens.py` | Access JWT lives 15 min and only in memory on the client. Refresh token is random 256 bit, sent as `HttpOnly; Secure; SameSite=Strict` cookie, stored in DB only as SHA-256 hash |
 | Refresh token replay | `app/services/auth.py` | Rotation on every refresh. Reuse of an old token revokes the whole token family (all sessions of that login) |
@@ -48,7 +48,10 @@ browser ──► CDN / host (TLS, HSTS) ──► FastAPI
 ## Privacy of the author and users
 
 * commits are made with the GitHub `noreply` address, no personal email in history
-* seed data is fake: invented artists, labels and users
+* catalog uses real album names and covers from MusicBrainz and the Cover Art Archive,
+  demo reviewers are invented and their accounts have random passwords nobody knows
+* the admin account is created with `python -m app.cli create-admin`, the password is typed
+  at a hidden prompt and never stored in the repo
 * deploy secrets (DB url, JWT key) live only in host environment variables
 * logs never contain passwords, tokens or full emails (masked as `a***@domain`)
 
