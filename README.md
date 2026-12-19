@@ -5,8 +5,8 @@
 **Records, turntables and guitars for people who still own their music.**<br>
 A full stack shop with a 3D Custom Shop, built on FastAPI, SQLAlchemy 2, PostgreSQL and React
 
-[Live demo](https://mrdombrist-deadwax.hf.space) ·
-[API reference](https://mrdombrist-deadwax.hf.space/redoc) ·
+[Live demo](https://deadwax.onrender.com) ·
+[API reference](https://deadwax.onrender.com/redoc) ·
 [Security model](docs/security.md) ·
 [3D models and credits](docs/3d-models.md)
 
@@ -78,7 +78,7 @@ A full stack shop with a 3D Custom Shop, built on FastAPI, SQLAlchemy 2, Postgre
              │  https
              ▼
    ┌─────────────────────────────────────────┐
-   │ Docker container (Hugging Face Space)   │
+   │ Docker container on Render              │
    │                                         │
    │  FastAPI + Uvicorn                      │
    │   ├─ /api/v1/*   JSON API               │
@@ -312,10 +312,10 @@ Some of what is covered: lockout and its doubling, refresh rotation and reuse, f
 
 ## Deployment
 
-The live demo is one Docker container on a Hugging Face Space: FastAPI serves the API and
-the built React site from the same origin, the data lives in Neon serverless PostgreSQL 16.
-The Space keeps only [a Dockerfile](deploy/huggingface/Dockerfile) that builds this repository.
-Secrets exist only in the Space settings, the repository has none.
+The live demo is one Docker container on Render, described by [render.yaml](render.yaml):
+FastAPI serves the API and the built React site from the same origin, the data lives in Neon
+serverless PostgreSQL. Every push to `main` builds the [Dockerfile](Dockerfile) and rolls out.
+The only secret is the database url in the Render settings, the repository has none.
 
 A fresh database needs no manual step: on the first request the API takes a Postgres
 advisory lock, runs the Alembic migrations and the seed, so parallel starts wait for one of

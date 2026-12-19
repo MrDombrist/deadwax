@@ -52,7 +52,7 @@ browser ──► CDN / host (TLS, HSTS) ──► FastAPI
   demo reviewers are invented and their accounts have random passwords nobody knows
 * the admin account is created with `python -m app.cli create-admin`, the password is typed
   at a hidden prompt and never stored in the repo
-* deploy secrets live only in the host settings (Space secrets). The only one is the database
+* deploy secrets live only in the host settings (Render environment). The only one is the database
   url, the JWT signing key is derived from it with HMAC-SHA256 unless `DW_JWT_SECRET` is set
 * logs never contain passwords, tokens or full emails (masked as `a***@domain`)
 

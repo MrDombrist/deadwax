@@ -93,8 +93,8 @@ class Settings(BaseSettings):
     def host_defaults(self) -> Self:
         # hosts announce themselves in env, no need to set the same flags by hand
         on_vercel = bool(os.environ.get("VERCEL"))
-        on_hf_space = bool(os.environ.get("SPACE_ID"))
-        if on_vercel or on_hf_space:
+        on_render = bool(os.environ.get("RENDER"))
+        if on_vercel or on_render:
             self.env = "production"
             self.trust_proxy = True
             self.auto_migrate = True

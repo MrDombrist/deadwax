@@ -19,7 +19,7 @@ _DOCS_CSP = (
 
 
 # the site itself: own scripts only, covers from the cover art archive, wasm for the
-# meshopt decoder of the 3d models, and the hugging face page may show it in a frame
+# meshopt decoder of the 3d models, nobody may put it in a frame
 _SITE_CSP = (
     "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'{hashes}; "
     "style-src 'self' 'unsafe-inline'; font-src 'self' data:; "
@@ -27,7 +27,7 @@ _SITE_CSP = (
     "https://*.archive.org https://media.sketchfab.com; "
     "connect-src 'self' data: blob: https://coverartarchive.org https://archive.org "
     "https://*.archive.org; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; "
-    "form-action 'self'; frame-ancestors 'self' https://huggingface.co"
+    "form-action 'self'; frame-ancestors 'none'"
 )
 
 
@@ -57,8 +57,7 @@ class SecurityHeadersMiddleware(BaseHTTPMiddleware):
             _DOCS_CSP if is_docs else self.site if is_site and self.site else _CSP
         )
         h["X-Content-Type-Options"] = "nosniff"
-        if not is_site:
-            h["X-Frame-Options"] = "DENY"
+        h["X-Frame-Options"] = "DENY"
         if is_site and path.startswith("/assets/"):
             # file names carry a content hash, they never change
             h["Cache-Control"] = "public, max-age=31536000, immutable"

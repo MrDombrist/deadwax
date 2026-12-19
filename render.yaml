@@ -1,0 +1,14 @@
+# Render blueprint: one free web service, the database is Neon
+services:
+  - type: web
+    name: deadwax
+    runtime: docker
+    plan: free
+    region: virginia
+    dockerfilePath: ./Dockerfile
+    # the page itself, it does not wake the database
+    healthCheckPath: /
+    autoDeploy: true
+    envVars:
+      - key: DATABASE_URL
+        sync: false
