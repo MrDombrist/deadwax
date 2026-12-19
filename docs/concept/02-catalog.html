@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Deadwax / concept / catalog + search</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="shared.css">
+</head>
+<body class="grain">
+<div class="mx-auto max-w-[1440px]">
+  <header class="flex items-center justify-between px-10 py-6 border-b hairline">
+    <div class="flex items-center gap-3"><div class="disc w-8 h-8"></div><span class="text-xl font-extrabold tracking-tight">DEADWAX</span></div>
+    <nav class="flex gap-9 text-sm text-[var(--paper)]"><a class="text-[var(--cream)] underline underline-offset-8 decoration-[var(--label)]">Records</a><a>Turntables</a><a>Guitars</a><a>Furniture</a><a class="text-[var(--label)]">Custom shop ●</a></nav>
+    <div class="flex items-center gap-4 text-sm"><a>Account</a><a class="chip on font-semibold">Crate · 3</a></div>
+  </header>
+
+  <!-- search hero powered by Elasticsearch -->
+  <section class="px-10 pt-14 pb-10">
+    <p class="mono text-xs text-[var(--muted)]">RECORDS / HIP-HOP / 1990–1999</p>
+    <div class="mt-6 flex items-end justify-between">
+      <h1 class="serif text-[120px] leading-none">Dig the <i class="text-[var(--label)]">crates</i></h1>
+      <p class="mono text-xs text-[var(--muted)] text-right">2 184 RESULTS · 23 ms<br>ELASTICSEARCH · BM25 + FUZZY</p>
+    </div>
+    <div class="mt-8 relative">
+      <div class="rounded-2xl border border-[var(--cream)]/30 bg-[var(--vinyl)] px-6 py-5 flex items-center gap-4 text-2xl">
+        <span class="text-[var(--muted)]">⌕</span><span>boom bap 199<span class="animate-pulse">|</span></span>
+        <span class="ml-auto mono text-xs chip">⌘K</span>
+      </div>
+      <!-- autocomplete dropdown -->
+      <div class="absolute z-20 left-0 right-0 top-[76px] rounded-2xl bg-[#1c1815] border hairline shadow-2xl p-3 grid grid-cols-3 gap-3">
+        <div class="p-3"><p class="mono text-[10px] text-[var(--muted)] mb-3">SUGGESTIONS</p>
+          <p class="py-1.5"><b>boom bap</b> 1993</p><p class="py-1.5"><b>boom bap</b> instrumentals</p><p class="py-1.5"><b>boom bap</b> japan press</p>
+          <p class="mt-3 text-xs text-[var(--mustard)]">did you mean “boom bap 1994”?</p></div>
+        <div class="p-3 col-span-2"><p class="mono text-[10px] text-[var(--muted)] mb-3">TOP RECORDS</p>
+          <div class="grid grid-cols-2 gap-3">
+            <div class="flex gap-3 items-center rounded-xl p-2 bg-white/5"><div class="cover cv-1 w-14"></div><div><p class="font-semibold text-sm">Boombox Diaries</p><p class="text-xs text-[var(--muted)]">Kid Static · 1993 · LP</p></div></div>
+            <div class="flex gap-3 items-center rounded-xl p-2"><div class="cover cv-6 w-14"></div><div><p class="font-semibold text-sm">Bap Theory</p><p class="text-xs text-[var(--muted)]">Lo-Fi Senate · 1996 · 2xLP</p></div></div>
+            <div class="flex gap-3 items-center rounded-xl p-2"><div class="cover cv-3 w-14"></div><div><p class="font-semibold text-sm">Basement Tapes ’95</p><p class="text-xs text-[var(--muted)]">Crate Kings · 1995 · 12"</p></div></div>
+            <div class="flex gap-3 items-center rounded-xl p-2"><div class="cover cv-2 w-14"></div><div><p class="font-semibold text-sm">Brooklyn Bap</p><p class="text-xs text-[var(--muted)]">DJ Sorrow · 1997 · LP</p></div></div>
+          </div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="px-10 pb-24 grid grid-cols-12 gap-10 pt-24">
+    <!-- facets come from ES aggregations -->
+    <aside class="col-span-3 space-y-9 text-sm">
+      <div><p class="mono text-xs text-[var(--muted)] mb-3">GENRE</p>
+        <label class="flex justify-between py-1"><span>■ Hip-hop</span><span class="text-[var(--muted)]">2 184</span></label>
+        <label class="flex justify-between py-1 text-[var(--paper)]/70"><span>□ Jazz</span><span>1 302</span></label>
+        <label class="flex justify-between py-1 text-[var(--paper)]/70"><span>□ Soul / Funk</span><span>988</span></label>
+        <label class="flex justify-between py-1 text-[var(--paper)]/70"><span>□ Electronic</span><span>741</span></label></div>
+      <div><p class="mono text-xs text-[var(--muted)] mb-3">DECADE</p>
+        <div class="flex gap-2 flex-wrap"><span class="chip">70s</span><span class="chip">80s</span><span class="chip on">90s</span><span class="chip">00s</span><span class="chip">10s</span></div></div>
+      <div><p class="mono text-xs text-[var(--muted)] mb-3">MEDIA GRADE (GOLDMINE)</p>
+        <div class="flex gap-1 mono text-xs"><span class="chip on">M</span><span class="chip on">NM</span><span class="chip on">VG+</span><span class="chip">VG</span><span class="chip">G</span></div></div>
+      <div><p class="mono text-xs text-[var(--muted)] mb-3">PRICE</p>
+        <div class="h-1 bg-white/10 rounded relative"><div class="absolute left-[10%] right-[40%] h-1 bg-[var(--label)] rounded"></div></div>
+        <div class="flex justify-between mono text-xs mt-2"><span>15 €</span><span>120 €</span></div></div>
+      <div><p class="mono text-xs text-[var(--muted)] mb-3">FORMAT</p>
+        <p class="py-1">■ LP 12"</p><p class="py-1 text-[var(--paper)]/70">□ 7" single</p><p class="py-1 text-[var(--paper)]/70">□ 2xLP</p><p class="py-1 text-[var(--paper)]/70">□ Test pressing</p></div>
+    </aside>
+
+    <div class="col-span-9">
+      <div class="flex justify-between items-center mb-8 text-sm">
+        <div class="flex gap-2"><span class="chip">Hip-hop ✕</span><span class="chip">90s ✕</span><span class="chip">VG+ and up ✕</span></div>
+        <div class="flex gap-6 text-[var(--muted)]"><span>Sort: <b class="text-[var(--cream)]">Relevance ▾</b></span><span>▦ ☰</span></div>
+      </div>
+      <div class="grid grid-cols-4 gap-x-7 gap-y-12">
+        <div><div class="sleeve-wrap mb-4"><div class="disc"></div><div class="cover cv-1"><span class="tag mono text-[10px] bg-[var(--label)] text-black px-2 py-0.5">1ST PRESS</span></div></div><p class="font-semibold">Boombox Diaries</p><p class="text-sm text-[var(--muted)]">Kid Static · 1993</p><p class="mono text-xs mt-2 flex justify-between"><span class="text-[var(--mustard)]">NM / VG+</span><span>64 €</span></p></div>
+        <div><div class="cover cv-6 mb-4"></div><p class="font-semibold">Bap Theory</p><p class="text-sm text-[var(--muted)]">Lo-Fi Senate · 1996</p><p class="mono text-xs mt-2 flex justify-between"><span class="text-[var(--mustard)]">VG+ / VG+</span><span>38 €</span></p></div>
+        <div><div class="cover cv-3 mb-4"></div><p class="font-semibold">Basement Tapes ’95</p><p class="text-sm text-[var(--muted)]">Crate Kings · 1995</p><p class="mono text-xs mt-2 flex justify-between"><span class="text-[var(--mustard)]">M / M</span><span>29 €</span></p></div>
+        <div><div class="cover cv-2 mb-4"></div><p class="font-semibold">Brooklyn Bap</p><p class="text-sm text-[var(--muted)]">DJ Sorrow · 1997</p><p class="mono text-xs mt-2 flex justify-between"><span class="text-[var(--mustard)]">NM / NM</span><span>45 €</span></p></div>
+        <div><div class="cover cv-4 mb-4"></div><p class="font-semibold">Purple Hours</p><p class="text-sm text-[var(--muted)]">Velvet Cipher · 1994</p><p class="mono text-xs mt-2 flex justify-between"><span class="text-[var(--mustard)]">VG+ / VG</span><span>33 €</span></p></div>
+        <div><div class="cover cv-5 mb-4"></div><p class="font-semibold">Split Screen</p><p class="text-sm text-[var(--muted)]">Two Mics One Booth · 1998</p><p class="mono text-xs mt-2 flex justify-between"><span class="text-[var(--mustard)]">NM / VG+</span><span>27 €</span></p></div>
+        <div><div class="cover cv-7 mb-4"></div><p class="font-semibold">Ripples</p><p class="text-sm text-[var(--muted)]">The Loop Dept. · 1992</p><p class="mono text-xs mt-2 flex justify-between"><span class="text-[var(--mustard)]">VG+ / VG+</span><span>41 €</span></p></div>
+        <div><div class="cover cv-8 mb-4"></div><p class="font-semibold">Sunset Breaks</p><p class="text-sm text-[var(--muted)]">Grandmaster Sol · 1999</p><p class="mono text-xs mt-2 flex justify-between"><span class="text-[var(--mustard)]">M / NM</span><span>52 €</span></p></div>
+      </div>
+      <div class="mt-16 flex justify-center"><span class="chip px-8 py-3">Load 24 more ↓</span></div>
+    </div>
+  </section>
+</div>
+</body>
+</html>

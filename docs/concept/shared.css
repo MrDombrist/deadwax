@@ -1,0 +1,72 @@
+/* Deadwax concept sheet: shared tokens and textures */
+@import url("https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap");
+
+:root {
+  --ink: #0d0b09;
+  --vinyl: #161311;
+  --groove: #221d19;
+  --cream: #eee4d3;
+  --paper: #e6d9c2;
+  --muted: #8c8173;
+  --label: #ff4f1a;
+  --mustard: #e8b23a;
+  --line: rgba(238, 228, 211, 0.12);
+}
+
+html, body { background: var(--ink); color: var(--cream); }
+body { font-family: "Inter Tight", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+.serif { font-family: "Instrument Serif", serif; font-weight: 400; letter-spacing: -0.01em; }
+.mono { font-family: "JetBrains Mono", monospace; letter-spacing: 0.02em; }
+
+/* film grain on top of everything */
+.grain::after {
+  content: ""; position: fixed; inset: -50%; pointer-events: none; z-index: 60; opacity: 0.09;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+/* a vinyl disc drawn only with gradients */
+.disc {
+  border-radius: 9999px; position: relative;
+  background:
+    radial-gradient(circle at 50% 50%, var(--label) 0 15.5%, #111 15.6% 16.2%, transparent 16.3%),
+    repeating-radial-gradient(circle at 50% 50%, #0b0a09 0 1.2px, #1d1916 1.6px 2.4px),
+    #111;
+  box-shadow: 0 40px 80px -20px rgba(0,0,0,.8), inset 0 0 0 1px rgba(255,255,255,.04);
+}
+.disc::before { /* light sheen */
+  content: ""; position: absolute; inset: 0; border-radius: inherit;
+  background: conic-gradient(from 210deg, transparent 0 8%, rgba(255,255,255,.10) 12%, transparent 18% 58%, rgba(255,255,255,.07) 62%, transparent 68%);
+}
+.disc::after { /* spindle hole */
+  content: ""; position: absolute; left: 50%; top: 50%; width: 1.6%; height: 1.6%;
+  transform: translate(-50%, -50%); border-radius: 9999px; background: var(--ink);
+}
+.disc.mustard { background:
+    radial-gradient(circle at 50% 50%, var(--mustard) 0 15.5%, #111 15.6% 16.2%, transparent 16.3%),
+    repeating-radial-gradient(circle at 50% 50%, #0b0a09 0 1.2px, #1d1916 1.6px 2.4px), #111; }
+.disc.cream { background:
+    radial-gradient(circle at 50% 50%, var(--cream) 0 15.5%, #111 15.6% 16.2%, transparent 16.3%),
+    repeating-radial-gradient(circle at 50% 50%, #0b0a09 0 1.2px, #1d1916 1.6px 2.4px), #111; }
+
+/* abstract album covers, no real artwork used */
+.cover { aspect-ratio: 1; position: relative; overflow: hidden; border-radius: 4px; }
+.cv-1 { background: radial-gradient(circle at 30% 70%, #ff4f1a 0 22%, transparent 23%), linear-gradient(160deg, #1d2a3a, #0d0b09); }
+.cv-2 { background: repeating-linear-gradient(90deg, #e8b23a 0 14px, #0d0b09 14px 28px); }
+.cv-3 { background: conic-gradient(from 90deg at 50% 50%, #eee4d3 0 25%, #ff4f1a 0 50%, #161311 0 75%, #e8b23a 0); }
+.cv-4 { background: radial-gradient(circle at 50% 50%, transparent 0 30%, #eee4d3 30% 31%, transparent 31%), linear-gradient(#5b2a86, #140b1f); }
+.cv-5 { background: linear-gradient(135deg, #2f6f6a 0 50%, #eee4d3 50%); }
+.cv-6 { background: radial-gradient(ellipse at 50% 120%, #ff4f1a, #3a0d02 55%, #0d0b09); }
+.cv-7 { background: repeating-radial-gradient(circle at 0 0, #eee4d3 0 2px, #161311 2px 14px); }
+.cv-8 { background: linear-gradient(#e8b23a 0 40%, #0d0b09 40% 60%, #ff4f1a 60%); }
+.cover .tag { position: absolute; left: 10px; bottom: 10px; }
+
+/* sleeve with a disc peeking out (hover state on real site) */
+.sleeve-wrap { position: relative; }
+.sleeve-wrap .disc { position: absolute; top: 4%; right: -22%; width: 92%; aspect-ratio: 1; z-index: 0; }
+.sleeve-wrap .cover { z-index: 1; box-shadow: 12px 0 30px -10px rgba(0,0,0,.9); }
+
+.marquee { white-space: nowrap; overflow: hidden; }
+.chip { border: 1px solid var(--line); border-radius: 9999px; padding: 6px 14px; }
+.chip.on { background: var(--cream); color: var(--ink); border-color: var(--cream); }
+.hairline { border-color: var(--line); }
+.stroke-text { -webkit-text-stroke: 1px rgba(238,228,211,.35); color: transparent; }
