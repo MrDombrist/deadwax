@@ -1,9 +1,16 @@
 import { motion, useMotionValueEvent, useScroll } from "motion/react";
 import { useState } from "react";
+import { Link } from "react-router";
 import { useTheme } from "../lib/theme";
 import { EASE } from "./Reveal";
 
-const NAV = ["Records", "Turntables", "Guitars", "Custom Shop", "Journal"];
+const NAV = [
+  { t: "Records", to: "/#crate" },
+  { t: "Turntables", to: "/builder/turntable" },
+  { t: "Guitars", to: "/builder/electric" },
+  { t: "Custom Shop", to: "/builder/electric" },
+  { t: "Journal", to: "/" },
+];
 
 export function Header() {
   const { scrollY } = useScroll();
@@ -28,15 +35,15 @@ export function Header() {
       }`}
     >
       <div className="mx-auto flex h-16 max-w-[1680px] items-center justify-between px-6 md:px-10">
-        <a href="/" className="text-[17px] font-medium tracking-[-0.03em]">
+        <Link to="/" className="text-[17px] font-medium tracking-[-0.03em]">
           deadwax
-        </a>
+        </Link>
         <nav className="hidden gap-9 text-[13px] text-fg-2 lg:flex">
           {NAV.map((n) => (
-            <a key={n} href="#" className="group relative transition-colors hover:text-fg">
-              {n}
+            <Link key={n.t} to={n.to} className="group relative transition-colors hover:text-fg">
+              {n.t}
               <span className="absolute -bottom-1 left-0 h-px w-full origin-right scale-x-0 bg-fg transition-transform duration-500 ease-out-expo group-hover:origin-left group-hover:scale-x-100" />
-            </a>
+            </Link>
           ))}
         </nav>
         <div className="flex items-center gap-6 text-[13px]">

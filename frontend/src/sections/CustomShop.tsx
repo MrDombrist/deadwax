@@ -1,5 +1,6 @@
 import { useScroll } from "motion/react";
 import { lazy, Suspense, useRef } from "react";
+import { Link } from "react-router";
 import { FadeUp, Lines } from "../components/Reveal";
 import { Strobe } from "../components/Strobe";
 
@@ -43,9 +44,9 @@ export function CustomShop() {
                 Choose the body, wood, pickups and bridge. The model changes as you go, the price is counted on our
                 server, and the build is saved under a link you can share
               </p>
-              <a href="#" className="btn mt-10">
+              <Link to="/builder/electric" className="btn mt-10">
                 Open the builder <span aria-hidden>→</span>
-              </a>
+              </Link>
             </FadeUp>
           </div>
 

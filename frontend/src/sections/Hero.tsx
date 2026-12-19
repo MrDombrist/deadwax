@@ -1,5 +1,6 @@
 import { motion, useScroll, useTransform } from "motion/react";
 import { lazy, Suspense, useRef } from "react";
+import { Link } from "react-router";
 import { EASE, Lines } from "../components/Reveal";
 import { Strobe } from "../components/Strobe";
 import { fresh } from "../data/demo";
@@ -50,9 +51,9 @@ export function Hero() {
             <a href="#crate" className="btn">
               Shop records <span aria-hidden>→</span>
             </a>
-            <a href="#custom" className="btn-ghost">
+            <Link to="/builder/electric" className="btn-ghost">
               Build a guitar
-            </a>
+            </Link>
             <span className="ml-auto hidden font-mono text-[11px] text-fg-2 md:block">
               Now spinning · {hero.artist} — {hero.title} ({hero.year})
             </span>

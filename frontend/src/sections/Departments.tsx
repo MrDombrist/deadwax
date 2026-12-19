@@ -1,9 +1,10 @@
+import { Link } from "react-router";
 import { FadeUp, Lines, Unfold } from "../components/Reveal";
 import { coverUrl, fresh, renders } from "../data/demo";
 
 const TILES = [
-  { t: "Turntables", d: "Belt and direct drive, serviced and calibrated", img: renders.turntable },
-  { t: "Acoustic guitars", d: "Dreadnought and concert bodies, solid tops", img: renders.acoustic },
+  { t: "Turntables", d: "Belt and direct drive, built to order", img: renders.turntable, to: "/builder/turntable" },
+  { t: "Acoustic guitars", d: "Dreadnought and concert bodies, solid tops", img: renders.acoustic, to: "/builder/acoustic" },
 ];
 
 const POSTS = [
@@ -18,7 +19,7 @@ export function Departments() {
       <div className="mx-auto max-w-[1680px] px-6 md:px-10">
         <div className="grid gap-6 md:grid-cols-2">
           {TILES.map((x) => (
-            <a key={x.t} href="#" className="group block">
+            <Link key={x.t} to={x.to} className="group block">
               <Unfold src={x.img} alt={x.t} className="aspect-[4/5] bg-bg-2">
                 <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent" />
                 <div className="absolute inset-x-0 bottom-0 p-8 text-[#f2f0ec]">
@@ -29,7 +30,7 @@ export function Departments() {
                   </p>
                 </div>
               </Unfold>
-            </a>
+            </Link>
           ))}
         </div>
 
