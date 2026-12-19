@@ -27,3 +27,4 @@ Thumbs.db
 
 # raw sketchfab downloads, only optimized .glb files are committed
 frontend/public/models/_raw/
+*.tsbuildinfo
