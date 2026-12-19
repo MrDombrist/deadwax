@@ -7,11 +7,12 @@ import { Strobe } from "../components/Strobe";
 const GuitarScene = lazy(() => import("../three/GuitarScene"));
 const MODEL = "/models/electric-singlecut.glb";
 
+// option codes are the real ones from the builder catalog, every chip opens the builder with it picked
 const STEPS = [
-  { n: "01", t: "Body shape", d: "Single-cut for sustain, offset for comfort, double-cut for the top frets", o: ["Single-cut", "Offset", "Double-cut"] },
-  { n: "02", t: "Wood", d: "Solid mahogany with a carved maple top, or laminate under a gloss finish when budget matters", o: ["Solid mahogany", "Maple top", "Laminate"] },
-  { n: "03", t: "Pickups", d: "Humbuckers for warm and thick, single coils for glassy and bright. The builder knows which routes fit", o: ["HH", "SS", "HSS"] },
-  { n: "04", t: "Bridge", d: "Fixed bridge keeps tuning stable, a vintage tremolo bends the notes", o: ["Tune-o-matic", "Tremolo"] },
+  { n: "01", g: "body", t: "Body shape", d: "Single-cut for sustain, offset for comfort, double-cut for the top frets", o: [["singlecut", "Single-cut"], ["offset", "Offset"], ["doublecut", "Double-cut"]] },
+  { n: "02", g: "wood", t: "Wood", d: "Solid wood under a thin satin finish, or laminate under gloss paint when budget matters", o: [["solid", "Solid wood"], ["laminate", "Laminate"]] },
+  { n: "03", g: "pickups", t: "Pickups", d: "Humbuckers for warm and thick, single coils for glassy and bright. The builder knows which routes fit", o: [["hh", "Humbuckers"], ["p90", "P-90"], ["sss", "Single coils"]] },
+  { n: "04", g: "bridge", t: "Bridge", d: "Fixed bridge keeps tuning stable, a tremolo bends the notes", o: [["fixed", "Fixed"], ["tremolo", "Tremolo"]] },
 ];
 
 export function CustomShop() {
@@ -57,10 +58,16 @@ export function CustomShop() {
                 <h3 className="mt-4 text-[clamp(28px,3vw,44px)] font-light tracking-[-0.02em]">{s.t}</h3>
                 <p className="mt-4 max-w-md leading-relaxed text-fg-2">{s.d}</p>
                 <div className="mt-8 flex flex-wrap gap-2">
-                  {s.o.map((o, i) => (
-                    <span key={o} className={`border px-4 py-2 text-[13px] ${i === 0 ? "border-fg" : "border-line text-fg-2"}`}>
-                      {o}
-                    </span>
+                  {s.o.map(([code, label], i) => (
+                    <Link
+                      key={code}
+                      to={`/builder/electric?${s.g}=${code}`}
+                      className={`border px-4 py-2 text-[13px] transition-colors hover:border-fg hover:text-fg ${
+                        i === 0 ? "border-fg" : "border-line text-fg-2"
+                      }`}
+                    >
+                      {label}
+                    </Link>
                   ))}
                 </div>
               </FadeUp>
