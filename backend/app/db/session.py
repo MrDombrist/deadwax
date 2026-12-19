@@ -23,6 +23,14 @@ if settings.db_serverless:
         },
     }
 
+if "-pooler." in str(settings.database_url) and not settings.db_serverless:
+    # a long running server behind the neon pooler: keep our pool, but the pooler runs in
+    # transaction mode, so no statement cache and unique prepared statement names
+    _engine_kw["connect_args"] = {
+        "statement_cache_size": 0,
+        "prepared_statement_name_func": lambda: f"__asyncpg_{uuid4()}__",
+    }
+
 engine = create_async_engine(str(settings.database_url), **_engine_kw)
 SessionLocal = async_sessionmaker(engine, expire_on_commit=False, autoflush=False)
 

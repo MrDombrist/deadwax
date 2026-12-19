@@ -20,7 +20,7 @@ class Settings(BaseSettings):
     project_name: str = "Deadwax API"
     api_prefix: str = "/api/v1"
 
-    # DATABASE_URL is what the neon integration of vercel puts in the project
+    # DATABASE_URL is the name neon and most hosts use
     database_url: PostgresDsn = Field(
         default=PostgresDsn(LOCAL_DB),
         validation_alias=AliasChoices("DW_DATABASE_URL", "DATABASE_URL"),
@@ -30,10 +30,12 @@ class Settings(BaseSettings):
         default=None,
         validation_alias=AliasChoices("DW_MIGRATION_DATABASE_URL", "DATABASE_URL_UNPOOLED"),
     )
-    # migrate and seed an empty database on the first request, on by itself on vercel
+    # migrate and seed an empty database on the first request, on by itself on a host
     auto_migrate: bool = False
+    # built site (frontend/dist), when set the api serves it too, one origin for everything
+    static_dir: str | None = None
     db_echo: bool = False
-    # true on vercel: no local pool, neon pooler does it
+    # true on serverless hosts like vercel: no local pool, neon pooler does it
     db_serverless: bool = False
 
     jwt_secret: SecretStr = SecretStr("change-me-in-env-at-least-32-characters!")
@@ -52,7 +54,7 @@ class Settings(BaseSettings):
     # refresh cookie: Secure is off only in tests, httpx does not send secure cookies over http
     refresh_cookie_name: str = "dw_refresh"
     cookie_secure: bool = True
-    # behind vercel the client ip comes in x-forwarded-for, locally we take the socket peer
+    # behind a host proxy the client ip comes in x-forwarded-for, locally we take the socket peer
     trust_proxy: bool = False
 
     search_timeout_ms: int = 2000
@@ -88,13 +90,16 @@ class Settings(BaseSettings):
         return v
 
     @model_validator(mode="after")
-    def vercel_defaults(self) -> Self:
-        # vercel sets VERCEL=1 in its functions, no need to set the same flags by hand
-        if os.environ.get("VERCEL"):
+    def host_defaults(self) -> Self:
+        # hosts announce themselves in env, no need to set the same flags by hand
+        on_vercel = bool(os.environ.get("VERCEL"))
+        on_hf_space = bool(os.environ.get("SPACE_ID"))
+        if on_vercel or on_hf_space:
             self.env = "production"
-            self.db_serverless = True
             self.trust_proxy = True
             self.auto_migrate = True
+        if on_vercel:
+            self.db_serverless = True
         return self
 
     @model_validator(mode="after")

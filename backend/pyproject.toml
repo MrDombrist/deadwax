@@ -17,10 +17,6 @@ dependencies = [
     "python-slugify (>=8.0,<9.0)",
 ]
 
-[tool.vercel]
-# the api is one vercel function, routes come from fastapi itself
-entrypoint = "app.main:app"
-
 [tool.poetry]
 packages = [{ include = "app" }]
 

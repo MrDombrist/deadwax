@@ -18,10 +18,29 @@ _DOCS_CSP = (
 )
 
 
+# the site itself: own scripts only, covers from the cover art archive, wasm for the
+# meshopt decoder of the 3d models, and the hugging face page may show it in a frame
+_SITE_CSP = (
+    "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'{hashes}; "
+    "style-src 'self' 'unsafe-inline'; font-src 'self' data:; "
+    "img-src 'self' data: blob: https://coverartarchive.org https://archive.org "
+    "https://*.archive.org https://media.sketchfab.com; "
+    "connect-src 'self' data: blob: https://coverartarchive.org https://archive.org "
+    "https://*.archive.org; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; "
+    "form-action 'self'; frame-ancestors 'self' https://huggingface.co"
+)
+
+
+def site_csp(script_hashes: list[str]) -> str:
+    return _SITE_CSP.format(hashes="".join(f" 'sha256-{h}'" for h in script_hashes))
+
+
 class SecurityHeadersMiddleware(BaseHTTPMiddleware):
-    def __init__(self, app: ASGIApp, *, hsts: bool) -> None:
+    def __init__(self, app: ASGIApp, *, hsts: bool, api_prefix: str, site: str | None) -> None:
         super().__init__(app)
         self.hsts = hsts
+        self.api_prefix = api_prefix
+        self.site = site
 
     async def dispatch(self, request: Request, call_next: RequestResponseEndpoint) -> Response:
         request_id = request.headers.get("x-request-id") or uuid.uuid4().hex
@@ -30,11 +49,19 @@ class SecurityHeadersMiddleware(BaseHTTPMiddleware):
 
         response = await call_next(request)
 
-        is_docs = request.url.path.startswith(("/docs", "/redoc"))
+        path = request.url.path
+        is_docs = path.startswith(("/docs", "/redoc"))
+        is_site = self.site is not None and not is_docs and not path.startswith(self.api_prefix)
         h = response.headers
-        h["Content-Security-Policy"] = _DOCS_CSP if is_docs else _CSP
+        h["Content-Security-Policy"] = (
+            _DOCS_CSP if is_docs else self.site if is_site and self.site else _CSP
+        )
         h["X-Content-Type-Options"] = "nosniff"
-        h["X-Frame-Options"] = "DENY"
+        if not is_site:
+            h["X-Frame-Options"] = "DENY"
+        if is_site and path.startswith("/assets/"):
+            # file names carry a content hash, they never change
+            h["Cache-Control"] = "public, max-age=31536000, immutable"
         h["Referrer-Policy"] = "strict-origin-when-cross-origin"
         h["Permissions-Policy"] = "camera=(), microphone=(), geolocation=()"
         h["Cross-Origin-Opener-Policy"] = "same-origin"

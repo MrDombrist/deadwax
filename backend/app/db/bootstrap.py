@@ -1,6 +1,6 @@
 """First start on a fresh database: migrate and seed, without anyone running commands.
 
-Only on when auto_migrate is set (by itself on Vercel). Every function instance checks once,
+Only on when auto_migrate is set (by itself on a Space or Vercel). Every process checks once,
 and a Postgres advisory lock makes sure two cold starts do not migrate at the same time
 """
 

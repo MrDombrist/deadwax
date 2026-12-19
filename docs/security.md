@@ -23,7 +23,7 @@ browser ──► CDN / host (TLS, HSTS) ──► FastAPI
 |---|---|---|
 | SQL injection | `app/db`, every repository | Only SQLAlchemy ORM / Core with bound params. No `text()` with f-strings. Ruff with bandit rules (`S608`) flags string-built SQL. Sort fields come from an allowlist, never from raw input |
 | Search abuse | `app/services/catalog.py` | User text goes only into `websearch_to_tsquery` and `similarity()` as bound params, so tsquery syntax errors and injection are impossible. Query length capped at 120 chars, `statement_timeout` 2 s |
-| Brute force on login | `app/security/ratelimit.py`, `app/services/auth.py` | Two counters: per IP (20 req / min on auth routes) and per account (5 failed logins then 15 min lockout, doubles on repeat). Answer is `429` with `Retry-After`. On Vercel every warm instance keeps its own IP counter, the account lockout lives in the database and holds everywhere |
+| Brute force on login | `app/security/ratelimit.py`, `app/services/auth.py` | Two counters: per IP (20 req / min on auth routes) and per account (5 failed logins then 15 min lockout, doubles on repeat). Answer is `429` with `Retry-After`. The IP counter lives in the process memory, the account lockout lives in the database and survives restarts |
 | Credential stuffing | `app/services/auth.py` | Same generic error for wrong email and wrong password. For an unknown email we still verify against a dummy Argon2 hash, so response time does not leak who is registered |
 | Weak passwords | `app/security/passwords.py` | Min 10 chars, must not be in the bundled top common passwords list, must not contain the email |
 | Password storage | `app/security/passwords.py` | Argon2id (pwdlib), automatic rehash when parameters change |
@@ -52,9 +52,8 @@ browser ──► CDN / host (TLS, HSTS) ──► FastAPI
   demo reviewers are invented and their accounts have random passwords nobody knows
 * the admin account is created with `python -m app.cli create-admin`, the password is typed
   at a hidden prompt and never stored in the repo
-* deploy secrets live only in host environment variables. On Vercel the database url is put
-  there by the Neon integration, nobody copies it by hand, and the JWT signing key is
-  derived from it with HMAC-SHA256 unless `DW_JWT_SECRET` is set
+* deploy secrets live only in the host settings (Space secrets). The only one is the database
+  url, the JWT signing key is derived from it with HMAC-SHA256 unless `DW_JWT_SECRET` is set
 * logs never contain passwords, tokens or full emails (masked as `a***@domain`)
 
 ## Reporting

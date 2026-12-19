@@ -5,8 +5,8 @@
 **Records, turntables and guitars for people who still own their music.**<br>
 A full stack shop with a 3D Custom Shop, built on FastAPI, SQLAlchemy 2, PostgreSQL and React
 
-[Live demo](https://deadwax-shop.vercel.app) ·
-[API reference](https://deadwax-shop-api.vercel.app/redoc) ·
+[Live demo](https://mrdombrist-deadwax.hf.space) ·
+[API reference](https://mrdombrist-deadwax.hf.space/redoc) ·
 [Security model](docs/security.md) ·
 [3D models and credits](docs/3d-models.md)
 
@@ -74,27 +74,32 @@ A full stack shop with a 3D Custom Shop, built on FastAPI, SQLAlchemy 2, Postgre
 ## Architecture
 
 ```
-            browser
-               │  https
-               ▼
-   ┌──────────────────────────┐        ┌───────────────────────────────┐
-   │ Vercel: deadwax-shop     │  /api  │ Vercel: deadwax-shop-api      │
-   │ React SPA, static, CDN   ├───────►│ FastAPI as one Python function│
-   │ rewrites /api/* to API   │ proxy  │                               │
-   └──────────────────────────┘        │  middleware: headers, body    │
-                                       │  limit, CORS, rate limit      │
-                                       │  routers → services → ORM     │
-                                       └───────────────┬───────────────┘
-                                                       │ asyncpg, TLS
-                                                       ▼
-                                       ┌───────────────────────────────┐
-                                       │ Neon: PostgreSQL 16           │
-                                       │ pooled endpoint, pg_trgm, GIN │
-                                       └───────────────────────────────┘
+          browser
+             │  https
+             ▼
+   ┌─────────────────────────────────────────┐
+   │ Docker container (Hugging Face Space)   │
+   │                                         │
+   │  FastAPI + Uvicorn                      │
+   │   ├─ /api/v1/*   JSON API               │
+   │   ├─ /redoc      generated reference    │
+   │   └─ /*          built React site, SPA  │
+   │                                         │
+   │  middleware: security headers and CSP,  │
+   │  body limit, CORS, rate limit           │
+   │  routers → services → SQLAlchemy 2      │
+   └────────────────────┬────────────────────┘
+                        │ asyncpg, TLS
+                        ▼
+   ┌─────────────────────────────────────────┐
+   │ Neon: serverless PostgreSQL 16          │
+   │ pg_trgm, GIN, generated tsvector        │
+   └─────────────────────────────────────────┘
 ```
 
-The site and the API look like one origin to the browser because the frontend proxies `/api/*`.
-That is what lets the refresh cookie be `SameSite=Strict` and still work.
+The site and the API share one origin, so the refresh cookie can be `SameSite=Strict`
+and the site needs no CORS at all. Pages get their own Content Security Policy with the
+hash of the one inline script, API answers get `default-src 'none'`.
 
 Inside the API the layers are strict:
 
@@ -307,14 +312,14 @@ Some of what is covered: lockout and its doubling, refresh rotation and reuse, f
 
 ## Deployment
 
-The live demo runs on free plans that never sleep: the site is static on the Vercel CDN,
-the API is one Vercel Python function, the data lives in Neon serverless PostgreSQL 16.
-The site proxies `/api`, so for the browser both are one origin. Secrets exist only as
-environment variables of the hosts, the repository has none.
+The live demo is one Docker container on a Hugging Face Space: FastAPI serves the API and
+the built React site from the same origin, the data lives in Neon serverless PostgreSQL 16.
+The Space keeps only [a Dockerfile](deploy/huggingface/Dockerfile) that builds this repository.
+Secrets exist only in the Space settings, the repository has none.
 
 A fresh database needs no manual step: on the first request the API takes a Postgres
-advisory lock, runs the Alembic migrations and the seed, so parallel cold starts wait for
-one of them instead of racing.
+advisory lock, runs the Alembic migrations and the seed, so parallel starts wait for one of
+them instead of racing.
 
 ## Project layout
 
