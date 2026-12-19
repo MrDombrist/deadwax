@@ -13,4 +13,4 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 3
     steps:
-      - run: curl -fsS -o /dev/null --retry 3 --retry-delay 20 --max-time 90 https://deadwax.onrender.com/
+      - run: curl -fsS -o /dev/null --retry 3 --retry-delay 20 --max-time 90 https://deadwax-6oj5.onrender.com/

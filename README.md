@@ -5,8 +5,8 @@
 **Records, turntables and guitars for people who still own their music.**<br>
 A full stack shop with a 3D Custom Shop, built on FastAPI, SQLAlchemy 2, PostgreSQL and React
 
-[Live demo](https://deadwax.onrender.com) ·
-[API reference](https://deadwax.onrender.com/redoc) ·
+[Live demo](https://deadwax-6oj5.onrender.com) ·
+[API reference](https://deadwax-6oj5.onrender.com/redoc) ·
 [Security model](docs/security.md) ·
 [3D models and credits](docs/3d-models.md)
 
@@ -314,7 +314,7 @@ Some of what is covered: lockout and its doubling, refresh rotation and reuse, f
 
 The live demo is one Docker container on Render, described by [render.yaml](render.yaml):
 FastAPI serves the API and the built React site from the same origin, the data lives in Neon
-serverless PostgreSQL. Every push to `main` builds the [Dockerfile](Dockerfile) and rolls out.
+serverless PostgreSQL. Render builds the [Dockerfile](Dockerfile) straight from this repository.
 The only secret is the database url in the Render settings, the repository has none.
 
 A fresh database needs no manual step: on the first request the API takes a Postgres
