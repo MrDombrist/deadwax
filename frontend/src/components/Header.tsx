@@ -1,0 +1,59 @@
+import { motion, useMotionValueEvent, useScroll } from "motion/react";
+import { useState } from "react";
+import { useTheme } from "../lib/theme";
+import { EASE } from "./Reveal";
+
+const NAV = ["Records", "Turntables", "Guitars", "Custom Shop", "Journal"];
+
+export function Header() {
+  const { scrollY } = useScroll();
+  const [hidden, setHidden] = useState(false);
+  const [solid, setSolid] = useState(false);
+  const { theme, toggle } = useTheme();
+
+  // hide while reading down, come back on the first move up
+  useMotionValueEvent(scrollY, "change", (y) => {
+    const prev = scrollY.getPrevious() ?? 0;
+    setHidden(y > prev && y > 200);
+    setSolid(y > 40);
+  });
+
+  return (
+    <motion.header
+      initial={{ y: "-100%" }}
+      animate={{ y: hidden ? "-100%" : "0%" }}
+      transition={{ duration: 0.7, ease: EASE }}
+      className={`fixed inset-x-0 top-0 z-50 transition-[background-color,border-color] duration-500 ${
+        solid ? "border-b border-line bg-bg/70 backdrop-blur-xl" : "border-b border-transparent"
+      }`}
+    >
+      <div className="mx-auto flex h-16 max-w-[1680px] items-center justify-between px-6 md:px-10">
+        <a href="/" className="text-[17px] font-medium tracking-[-0.03em]">
+          deadwax
+        </a>
+        <nav className="hidden gap-9 text-[13px] text-fg-2 lg:flex">
+          {NAV.map((n) => (
+            <a key={n} href="#" className="group relative transition-colors hover:text-fg">
+              {n}
+              <span className="absolute -bottom-1 left-0 h-px w-full origin-right scale-x-0 bg-fg transition-transform duration-500 ease-out-expo group-hover:origin-left group-hover:scale-x-100" />
+            </a>
+          ))}
+        </nav>
+        <div className="flex items-center gap-6 text-[13px]">
+          <button className="hidden text-fg-2 transition-colors hover:text-fg md:block">Search</button>
+          <button
+            aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}
+            onClick={(e) => toggle({ x: e.clientX, y: e.clientY })}
+            className="grid size-8 place-items-center rounded-full border border-line transition-colors hover:border-fg"
+          >
+            <span className="size-3 rounded-full bg-[linear-gradient(90deg,var(--fg)_50%,transparent_50%)] ring-1 ring-fg" />
+          </button>
+          <button className="hidden md:block">Account</button>
+          <button>
+            Crate <span className="font-mono text-fg-2">(0)</span>
+          </button>
+        </div>
+      </div>
+    </motion.header>
+  );
+}
