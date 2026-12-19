@@ -1,74 +1,83 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
-<title>Deadwax / concept / record page</title>
+<title>Deadwax / concept v2 / record</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <link rel="stylesheet" href="shared.css">
+<script src="concept.js"></script>
 </head>
-<body class="grain">
+<body>
 <div class="mx-auto max-w-[1440px]">
-  <header class="flex items-center justify-between px-10 py-6 border-b hairline">
-    <div class="flex items-center gap-3"><div class="disc w-8 h-8"></div><span class="text-xl font-extrabold tracking-tight">DEADWAX</span></div>
-    <nav class="flex gap-9 text-sm text-[var(--paper)]"><a>Records</a><a>Turntables</a><a>Guitars</a><a>Furniture</a><a class="text-[var(--label)]">Custom shop ●</a></nav>
-    <div class="flex items-center gap-4 text-sm"><a>Account</a><a class="chip on font-semibold">Crate · 3</a></div>
+  <header class="flex items-center justify-between px-12 py-7 border-b hair">
+    <span class="text-[26px] font-light tracking-[-0.04em]">deadwax</span>
+    <nav class="flex gap-10 text-[13px] muted"><a style="color:var(--fg)">Records</a><a>Turntables</a><a>Guitars</a><a>Furniture</a><a>Custom Shop</a><a>Journal</a></nav>
+    <div class="flex items-center gap-6 text-[13px]"><span class="border hair px-4 py-2 w-56 muted">Search</span><span class="muted">◐</span><span>Account</span><span>Crate (2)</span></div>
   </header>
 
-  <section class="grid grid-cols-12 gap-10 px-10 pt-14 pb-20">
-    <!-- the sleeve, the disc slid half out -->
-    <div class="col-span-6 relative h-[640px]">
-      <div class="disc absolute left-[160px] top-[40px] w-[480px] h-[480px] animate-[spin_9s_linear_infinite]"></div>
-      <div class="cover cv-1 absolute left-0 top-[20px] w-[520px] shadow-[30px_0_60px_-10px_rgba(0,0,0,.9)]">
-        <div class="absolute left-8 top-8 serif text-6xl leading-none">Boombox<br><i>Diaries</i></div>
-        <div class="absolute right-6 bottom-6 mono text-xs">KS-LP-0093</div>
+  <section class="grid grid-cols-12 gap-12 px-12 pt-12 pb-24">
+    <!-- the record as a physical object (three.js on the real site, drag to rotate) -->
+    <div class="col-span-7">
+      <p class="eyebrow mb-10">Records / Hip-hop / Kendrick Lamar</p>
+      <div class="record3d pr-10">
+        <div class="stage">
+          <div class="vinyl"><div class="label" data-mb="d9103c72-3807-4378-9ce7-b6f3e8fdd547"></div></div>
+          <div class="sleeve"><div class="front" data-mb="d9103c72-3807-4378-9ce7-b6f3e8fdd547"></div><div class="side"></div><div class="top"></div></div>
+        </div>
+        <div class="floor-shadow"></div>
       </div>
-      <div class="absolute left-0 bottom-0 flex gap-3">
-        <div class="cover cv-1 w-16 ring-2 ring-[var(--cream)]"></div><div class="cover cv-6 w-16 opacity-60"></div><div class="w-16 aspect-square rounded bg-[var(--vinyl)] border hairline grid place-items-center mono text-[10px]">B-SIDE</div><div class="w-16 aspect-square rounded bg-[var(--vinyl)] border hairline grid place-items-center mono text-[10px]">RUNOUT</div>
+      <div class="mt-16 flex items-center justify-between">
+        <div class="flex gap-3">
+          <div class="w-16 h-16 photo border" style="border-color:var(--fg)" data-mb="d9103c72-3807-4378-9ce7-b6f3e8fdd547"></div>
+          <div class="w-16 h-16 border hair grid place-items-center text-[10px] eyebrow">Back</div>
+          <div class="w-16 h-16 border hair grid place-items-center text-[10px] eyebrow">Disc</div>
+          <div class="w-16 h-16 border hair grid place-items-center text-[10px] eyebrow">Runout</div>
+        </div>
+        <span class="mono text-[11px] muted">DRAG TO TURN · SCROLL TO SLIDE THE DISC OUT</span>
       </div>
     </div>
 
-    <div class="col-span-6 relative z-10">
-      <p class="mono text-xs text-[var(--muted)]">RECORDS / HIP-HOP / KID STATIC</p>
-      <h1 class="serif text-8xl leading-[0.9] mt-4">Boombox <i>Diaries</i></h1>
-      <p class="text-xl mt-3 text-[var(--paper)]">Kid Static · Rawside Records · 1993</p>
+    <div class="col-span-5 pt-16">
+      <h1 class="display text-[64px]">To Pimp<br>a Butterfly</h1>
+      <p class="mt-4 text-[18px] muted">Kendrick Lamar · Top Dawg / Aftermath · 2015</p>
 
-      <div class="mt-8 grid grid-cols-3 gap-px bg-[var(--line)] rounded-2xl overflow-hidden text-sm">
-        <div class="bg-[var(--ink)] p-4"><p class="mono text-[10px] text-[var(--muted)]">MEDIA</p><p class="text-2xl serif text-[var(--mustard)]">NM</p></div>
-        <div class="bg-[var(--ink)] p-4"><p class="mono text-[10px] text-[var(--muted)]">SLEEVE</p><p class="text-2xl serif">VG+</p></div>
-        <div class="bg-[var(--ink)] p-4"><p class="mono text-[10px] text-[var(--muted)]">PRESSING</p><p class="text-2xl serif">1st · US</p></div>
-        <div class="bg-[var(--ink)] p-4"><p class="mono text-[10px] text-[var(--muted)]">FORMAT</p><p>LP 12" · 33 ⅓</p></div>
-        <div class="bg-[var(--ink)] p-4"><p class="mono text-[10px] text-[var(--muted)]">WEIGHT</p><p>180 g</p></div>
-        <div class="bg-[var(--ink)] p-4"><p class="mono text-[10px] text-[var(--muted)]">MATRIX</p><p class="mono text-xs">KS-0093-A ▲</p></div>
+      <div class="mt-10 grid grid-cols-3 border-t border-l hair text-[13px]">
+        <div class="border-r border-b hair p-4"><p class="eyebrow">Media</p><p class="mt-2 text-[22px] font-light">NM</p></div>
+        <div class="border-r border-b hair p-4"><p class="eyebrow">Sleeve</p><p class="mt-2 text-[22px] font-light">VG+</p></div>
+        <div class="border-r border-b hair p-4"><p class="eyebrow">Format</p><p class="mt-2 text-[22px] font-light">2×LP</p></div>
+        <div class="border-r border-b hair p-4"><p class="eyebrow">Speed</p><p class="mt-2">33⅓ rpm</p></div>
+        <div class="border-r border-b hair p-4"><p class="eyebrow">Weight</p><p class="mt-2">180 g</p></div>
+        <div class="border-r border-b hair p-4"><p class="eyebrow">Matrix</p><p class="mt-2 mono text-[12px]">B0023445-01 A</p></div>
       </div>
 
-      <div class="mt-8 flex items-center gap-6">
-        <p class="serif text-6xl">64 €</p>
-        <a class="flex-1 text-center rounded-full bg-[var(--label)] text-[var(--ink)] py-5 font-semibold text-lg">Add to crate</a>
-        <a class="w-16 h-16 rounded-full border hairline grid place-items-center text-xl">♡</a>
+      <div class="mt-10 flex items-end justify-between">
+        <p class="text-[44px] font-light tracking-tight">€42</p>
+        <p class="mono text-[12px] muted text-right">1 copy left<br>ships in a rigid mailer</p>
       </div>
-      <p class="mono text-xs text-[var(--muted)] mt-3">ONLY 1 COPY · SHIPS IN A RIGID MAILER · 14 DAYS RETURN</p>
+      <div class="mt-6 grid grid-cols-[1fr_auto] gap-3"><a class="btn justify-center !py-5">Add to crate</a><a class="btn-ghost !px-6">♡</a></div>
 
-      <!-- tracklist with preview player -->
-      <div class="mt-10">
-        <div class="flex gap-8 text-sm border-b hairline pb-3 mb-2"><span class="text-[var(--cream)] border-b-2 border-[var(--label)] pb-3 -mb-[14px]">Tracklist</span><span class="text-[var(--muted)]">Condition notes</span><span class="text-[var(--muted)]">Credits</span><span class="text-[var(--muted)]">Reviews · 12</span></div>
-        <div class="text-sm">
-          <div class="flex items-center gap-4 py-3 border-b hairline bg-white/[.03] px-2 rounded"><span class="mono text-xs text-[var(--label)] w-6">A1</span><span class="w-6 h-6 rounded-full bg-[var(--label)] text-black grid place-items-center text-[10px]">❚❚</span><span class="flex-1">Static on the Radio</span><div class="flex gap-[2px] items-end h-5"><i class="w-[3px] h-2 bg-[var(--label)]"></i><i class="w-[3px] h-4 bg-[var(--label)]"></i><i class="w-[3px] h-3 bg-[var(--label)]"></i><i class="w-[3px] h-5 bg-[var(--label)]"></i><i class="w-[3px] h-2 bg-white/30"></i><i class="w-[3px] h-4 bg-white/30"></i><i class="w-[3px] h-3 bg-white/30"></i></div><span class="mono text-xs text-[var(--muted)]">3:58</span></div>
-          <div class="flex items-center gap-4 py-3 border-b hairline px-2"><span class="mono text-xs text-[var(--muted)] w-6">A2</span><span class="w-6 h-6 rounded-full border hairline grid place-items-center text-[10px]">▶</span><span class="flex-1">Corner Store Philosophy</span><span class="mono text-xs text-[var(--muted)]">4:21</span></div>
-          <div class="flex items-center gap-4 py-3 border-b hairline px-2"><span class="mono text-xs text-[var(--muted)] w-6">A3</span><span class="w-6 h-6 rounded-full border hairline grid place-items-center text-[10px]">▶</span><span class="flex-1">Tape Hiss (Interlude)</span><span class="mono text-xs text-[var(--muted)]">1:12</span></div>
-          <div class="flex items-center gap-4 py-3 border-b hairline px-2"><span class="mono text-xs text-[var(--muted)] w-6">B1</span><span class="w-6 h-6 rounded-full border hairline grid place-items-center text-[10px]">▶</span><span class="flex-1">Rooftop Cipher feat. Velvet Cipher</span><span class="mono text-xs text-[var(--muted)]">5:03</span></div>
-          <div class="flex items-center gap-4 py-3 px-2"><span class="mono text-xs text-[var(--muted)] w-6">B2</span><span class="w-6 h-6 rounded-full border hairline grid place-items-center text-[10px]">▶</span><span class="flex-1">Boombox Diaries</span><span class="mono text-xs text-[var(--muted)]">4:44</span></div>
+      <div class="mt-12">
+        <div class="flex gap-8 text-[13px] border-b hair"><span class="pb-3 -mb-px border-b" style="border-color:var(--fg)">Tracklist</span><span class="pb-3 muted">Condition notes</span><span class="pb-3 muted">Pressing</span><span class="pb-3 muted">Reviews (8)</span></div>
+        <div class="text-[14px]">
+          <div class="flex gap-5 py-3 border-b hair"><span class="mono muted w-6">A1</span><span class="flex-1">Wesley's Theory</span><span class="mono muted">4:47</span></div>
+          <div class="flex gap-5 py-3 border-b hair"><span class="mono muted w-6">A2</span><span class="flex-1">For Free? (Interlude)</span><span class="mono muted">2:10</span></div>
+          <div class="flex gap-5 py-3 border-b hair"><span class="mono muted w-6">A3</span><span class="flex-1">King Kunta</span><span class="mono muted">3:54</span></div>
+          <div class="flex gap-5 py-3 border-b hair"><span class="mono muted w-6">B1</span><span class="flex-1">Institutionalized</span><span class="mono muted">4:31</span></div>
+          <div class="flex gap-5 py-3"><span class="mono muted w-6">B2</span><span class="flex-1">These Walls</span><span class="mono muted">5:00</span></div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- pair it with: cross sell built from configurator -->
-  <section class="px-10 pb-24">
-    <h2 class="serif text-6xl mb-8">Sounds better <i>on</i></h2>
-    <div class="grid grid-cols-3 gap-5">
-      <div class="rounded-3xl bg-[var(--mustard)] text-[var(--ink)] p-7 h-64 relative overflow-hidden"><p class="mono text-xs">TURNTABLE</p><p class="serif text-4xl mt-2">Plinth One · Walnut</p><p class="mt-1">from 690 €</p><div class="disc absolute -right-12 -bottom-12 w-48 h-48"></div></div>
-      <div class="rounded-3xl bg-[var(--vinyl)] border hairline p-7 h-64"><p class="mono text-xs text-[var(--muted)]">FURNITURE</p><p class="serif text-4xl mt-2">Crate Console 120</p><p class="mt-1 text-[var(--paper)]/70">holds 400 LPs · 1 290 €</p></div>
-      <div class="rounded-3xl bg-[var(--label)] text-[var(--ink)] p-7 h-64"><p class="mono text-xs">CUSTOM SHOP</p><p class="serif text-4xl mt-2 italic">Build a deck around this record</p><p class="mt-6 text-3xl">↗</p></div>
+  <section class="px-12 pb-24 border-t hair pt-20">
+    <div class="flex items-end justify-between mb-12"><h2 class="display text-[44px]">From the same shelf</h2><a class="link">More hip-hop →</a></div>
+    <div class="grid grid-cols-6 gap-8">
+      <div><div class="card3d mb-4"><div class="in"><div class="mini-vinyl"></div><div class="cv" data-mb="499c19c8-0dab-4824-884b-6191d145e95b"></div><div class="edge"></div></div></div><p class="text-[14px]">good kid, m.A.A.d city</p><p class="text-[12px] muted">€36</p></div>
+      <div><div class="card3d mb-4"><div class="in"><div class="mini-vinyl"></div><div class="cv" data-mb="b88655ba-7469-48b8-a296-b9011ab73ef3"></div><div class="edge"></div></div></div><p class="text-[14px]">DAMN.</p><p class="text-[12px] muted">€31</p></div>
+      <div><div class="card3d mb-4"><div class="in"><div class="mini-vinyl"></div><div class="cv" data-mb="c3733436-fcba-3c08-b082-d548df5c5139"></div><div class="edge"></div></div></div><p class="text-[14px]">The Low End Theory</p><p class="text-[12px] muted">€39</p></div>
+      <div><div class="card3d mb-4"><div class="in"><div class="mini-vinyl"></div><div class="cv" data-mb="610fb60f-900a-3c42-ac7d-f6b6aa8035f9"></div><div class="edge"></div></div></div><p class="text-[14px]">Enter the Wu-Tang</p><p class="text-[12px] muted">€44</p></div>
+      <div><div class="card3d mb-4"><div class="in"><div class="mini-vinyl"></div><div class="cv" data-mb="eb655897-6cc5-3fc1-b9ed-5008eb80c682"></div><div class="edge"></div></div></div><p class="text-[14px]">Aquemini</p><p class="text-[12px] muted">€47</p></div>
+      <div><div class="card3d mb-4"><div class="in"><div class="mini-vinyl"></div><div class="cv" data-mb="8691d12c-abd8-385c-b1eb-d841190124f7"></div><div class="edge"></div></div></div><p class="text-[14px]">The Miseducation of Lauryn Hill</p><p class="text-[12px] muted">€40</p></div>
     </div>
   </section>
 </div>

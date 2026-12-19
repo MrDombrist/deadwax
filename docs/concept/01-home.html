@@ -1,159 +1,102 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
-<title>Deadwax / concept / home</title>
+<title>Deadwax / concept v2 / home</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <link rel="stylesheet" href="shared.css">
+<script src="concept.js"></script>
 </head>
-<body class="grain">
+<body>
 <div class="mx-auto max-w-[1440px]">
 
-  <!-- NAV -->
-  <header class="flex items-center justify-between px-10 py-6 border-b hairline">
-    <div class="flex items-center gap-3">
-      <div class="disc w-8 h-8"></div>
-      <span class="text-xl font-extrabold tracking-tight">DEADWAX</span>
-      <span class="mono text-[11px] text-[var(--muted)] ml-2">MATRIX DW-001 · A</span>
-    </div>
-    <nav class="flex gap-9 text-sm text-[var(--paper)]">
-      <a>Records</a><a>Turntables</a><a>Guitars</a><a>Furniture</a>
-      <a class="text-[var(--label)]">Custom shop ●</a><a>Journal</a>
+  <!-- header: quiet, sits on top of the hero -->
+  <header class="absolute z-20 w-full max-w-[1440px] flex items-center justify-between px-12 py-7">
+    <span class="text-[26px] font-light tracking-[-0.04em]">deadwax</span>
+    <nav class="flex gap-10 text-[13px] muted">
+      <a>Records</a><a>Turntables</a><a>Guitars</a><a>Furniture</a><a style="color:var(--fg)">Custom Shop</a><a>Journal</a>
     </nav>
-    <div class="flex items-center gap-4 text-sm">
-      <div class="chip mono text-xs text-[var(--muted)] w-64">⌕ search 48 210 records…  <span class="float-right">⌘K</span></div>
-      <a>Account</a>
-      <a class="chip on font-semibold">Crate · 3</a>
+    <div class="flex items-center gap-6 text-[13px]">
+      <span class="border hair px-4 py-2 w-56 muted">Search</span>
+      <span class="muted">◐</span><span>Account</span><span>Crate (2)</span>
     </div>
   </header>
 
-  <!-- HERO -->
-  <section class="relative grid grid-cols-12 gap-6 px-10 pt-16 pb-24 overflow-hidden">
-    <div class="col-span-7 relative z-10">
-      <p class="mono text-xs text-[var(--label)] mb-8">● NOW SPINNING — SIDE A, TRACK 03</p>
-      <h1 class="serif text-[148px] leading-[0.86]">
-        Sound you<br>can <i class="text-[var(--label)]">hold</i><br>in your hands
-      </h1>
-      <p class="mt-10 max-w-md text-lg text-[var(--paper)]/80 leading-relaxed">
-        Records, turntables and instruments. Dug from crates, graded by hand,
-        and built to order in our custom shop
-      </p>
-      <div class="mt-10 flex gap-4">
-        <a class="rounded-full bg-[var(--label)] text-[var(--ink)] px-7 py-4 font-semibold">Dig the crates →</a>
-        <a class="rounded-full border hairline px-7 py-4">Build your own deck</a>
-      </div>
-      <div class="mt-16 flex gap-12 mono text-xs text-[var(--muted)]">
-        <div><div class="text-3xl serif text-[var(--cream)]">48k</div>records in stock</div>
-        <div><div class="text-3xl serif text-[var(--cream)]">1 200</div>custom builds shipped</div>
-        <div><div class="text-3xl serif text-[var(--cream)]">VG+</div>minimum grade</div>
-      </div>
+  <!-- HERO: one product, lit like a photo -->
+  <section class="relative h-[900px] overflow-hidden">
+    <div class="absolute inset-0 photo hero-photo" data-render="plx" data-light="tt300"></div>
+    <div class="absolute inset-0" style="background:linear-gradient(90deg,var(--bg) 0%,transparent 55%)"></div>
+    <div class="absolute inset-x-0 bottom-0 h-64 vignette"></div>
+    <div class="relative z-10 h-full flex flex-col justify-end px-12 pb-24 max-w-[760px]">
+      <p class="eyebrow mb-6">Custom Shop · Plinth One</p>
+      <h1 class="display text-[104px]">Music,<br>made physical</h1>
+      <p class="mt-8 text-[17px] muted max-w-[480px] leading-relaxed">Records chosen by people who still read the liner notes. Turntables and guitars built to order, spec by spec, in 3D before a single cut is made</p>
+      <div class="mt-10 flex gap-3"><a class="btn">Shop records →</a><a class="btn-ghost">Build a turntable</a></div>
     </div>
-
-    <!-- turntable plinth with spinning record -->
-    <div class="col-span-5 relative">
-      <div class="absolute -right-24 top-0 w-[640px] h-[560px] rounded-[28px] bg-gradient-to-br from-[#3b2a1c] to-[#1a120c] shadow-2xl border border-white/5">
-        <div class="absolute inset-0 rounded-[28px] opacity-30" style="background:repeating-linear-gradient(95deg,transparent 0 6px,rgba(0,0,0,.35) 6px 7px)"></div>
-        <div class="disc absolute left-10 top-10 w-[480px] h-[480px] animate-[spin_6s_linear_infinite]"></div>
-        <!-- tonearm -->
-        <div class="absolute right-10 top-10 w-14 h-14 rounded-full bg-gradient-to-br from-zinc-300 to-zinc-600 shadow-lg"></div>
-        <div class="absolute right-[66px] top-[60px] w-[6px] h-[330px] origin-top rotate-[24deg] rounded bg-gradient-to-b from-zinc-200 to-zinc-500"></div>
-        <div class="absolute right-[196px] top-[355px] w-8 h-12 rotate-[24deg] rounded-sm bg-zinc-800 border border-zinc-500"></div>
-        <div class="absolute left-8 bottom-6 mono text-[10px] text-white/40">33 ⅓ · 45 · 78</div>
-      </div>
+    <div class="absolute right-12 bottom-24 z-10 text-right">
+      <p class="eyebrow">Now playing</p>
+      <p class="mt-2 text-sm">Madvillain · Madvillainy</p>
     </div>
   </section>
 
-  <!-- MARQUEE -->
-  <div class="marquee border-y hairline py-5 bg-[var(--label)] text-[var(--ink)]">
-    <span class="serif italic text-4xl">Free shipping over 150 €  ✺  First pressings every Friday  ✺  Lifetime stylus check for custom decks  ✺  Hip-hop · Jazz · Soul · Funk · Electronic  ✺  Free shipping over 150 €</span>
-  </div>
-
-  <!-- BENTO CATEGORIES -->
-  <section class="px-10 py-24">
-    <div class="flex items-end justify-between mb-10">
-      <h2 class="serif text-7xl">Pick a <i>side</i></h2>
-      <p class="mono text-xs text-[var(--muted)]">05 DEPARTMENTS</p>
+  <!-- NEW ARRIVALS: records as objects -->
+  <section class="px-12 pt-28 pb-24">
+    <div class="flex items-end justify-between mb-14">
+      <div><p class="eyebrow mb-4">New arrivals</p><h2 class="display text-[56px]">Fresh in the crate</h2></div>
+      <a class="link">View all records →</a>
     </div>
-    <div class="grid grid-cols-4 grid-rows-2 gap-4 h-[640px]">
-      <div class="col-span-2 row-span-2 rounded-3xl bg-[var(--vinyl)] border hairline p-8 relative overflow-hidden">
-        <p class="mono text-xs text-[var(--muted)]">A1</p>
-        <h3 class="serif text-6xl mt-2">Records</h3>
-        <p class="text-[var(--paper)]/70 mt-3 max-w-xs">Graded with the Goldmine scale. Every sleeve photographed, every disc play-tested</p>
-        <div class="absolute -bottom-10 left-8 flex gap-[-20px]">
-          <div class="cover cv-1 w-56 -rotate-6"></div>
-          <div class="cover cv-3 w-56 rotate-3 -ml-16 mt-6"></div>
-          <div class="cover cv-6 w-56 rotate-12 -ml-16 mt-2"></div>
-        </div>
-      </div>
-      <div class="rounded-3xl bg-[var(--mustard)] text-[var(--ink)] p-7 relative overflow-hidden">
-        <p class="mono text-xs">A2</p><h3 class="serif text-5xl mt-1">Turntables</h3>
-        <div class="disc absolute -right-14 -bottom-14 w-56 h-56"></div>
-      </div>
-      <div class="rounded-3xl bg-[var(--cream)] text-[var(--ink)] p-7 relative overflow-hidden">
-        <p class="mono text-xs">B1</p><h3 class="serif text-5xl mt-1">Guitars</h3>
-        <svg class="absolute right-4 bottom-0 h-56" viewBox="0 0 120 300"><path d="M60 0v150" stroke="#0d0b09" stroke-width="10"/><rect x="48" y="0" width="24" height="30" rx="4" fill="#0d0b09"/><path d="M60 140c-40 0-55 30-45 60 8 22-8 34 0 60 10 34 80 34 90 0 8-26-8-38 0-60 10-30-5-60-45-60z" fill="#ff4f1a"/><circle cx="60" cy="205" r="14" fill="#0d0b09"/></svg>
-      </div>
-      <div class="rounded-3xl bg-[var(--vinyl)] border hairline p-7">
-        <p class="mono text-xs text-[var(--muted)]">B2</p><h3 class="serif text-5xl mt-1">Furniture</h3>
-        <p class="text-sm text-[var(--paper)]/60 mt-2">Walnut consoles, LP racks, isolation tables</p>
-      </div>
-      <div class="rounded-3xl bg-[var(--label)] text-[var(--ink)] p-7 relative overflow-hidden">
-        <p class="mono text-xs">B3 · NEW</p><h3 class="serif text-5xl mt-1 italic">Custom shop</h3>
-        <p class="text-sm mt-2 font-medium">Spec it in 3D. We build it by hand</p>
-        <span class="absolute right-6 bottom-6 text-4xl">↗</span>
-      </div>
+    <div class="grid grid-cols-5 gap-10">
+      <div><div class="card3d mb-6"><div class="in"><div class="mini-vinyl" style="--lbl:#d23"></div><div class="cv" data-mb="d9103c72-3807-4378-9ce7-b6f3e8fdd547"></div><div class="edge"></div></div></div>
+        <p class="text-[15px]">To Pimp a Butterfly</p><p class="text-[13px] muted mt-1">Kendrick Lamar · 2015</p><p class="mono text-[12px] mt-3 flex justify-between"><span class="brass">2×LP · NM</span><span>€42</span></p></div>
+      <div><div class="card3d mb-6"><div class="in"><div class="mini-vinyl" style="--lbl:#e6c34a"></div><div class="cv" data-mb="28298e2c-4d70-3eed-a0f5-a3280c662b3d"></div><div class="edge"></div></div></div>
+        <p class="text-[15px]">Illmatic</p><p class="text-[13px] muted mt-1">Nas · 1994</p><p class="mono text-[12px] mt-3 flex justify-between"><span class="brass">LP · VG+</span><span>€38</span></p></div>
+      <div><div class="card3d mb-6"><div class="in"><div class="mini-vinyl" style="--lbl:#eee"></div><div class="cv" data-mb="ab570ccb-b06b-3746-8147-4903163ba895"></div><div class="edge"></div></div></div>
+        <p class="text-[15px]">Madvillainy</p><p class="text-[13px] muted mt-1">Madvillain · 2004</p><p class="mono text-[12px] mt-3 flex justify-between"><span class="brass">2×LP · M</span><span>€45</span></p></div>
+      <div><div class="card3d mb-6"><div class="in"><div class="mini-vinyl" style="--lbl:#2a4f9a"></div><div class="cv" data-mb="8e8a594f-2175-38c7-a871-abb68ec363e7"></div><div class="edge"></div></div></div>
+        <p class="text-[15px]">Kind of Blue</p><p class="text-[13px] muted mt-1">Miles Davis · 1959</p><p class="mono text-[12px] mt-3 flex justify-between"><span class="brass">LP · VG+ · 1st</span><span>€120</span></p></div>
+      <div><div class="card3d mb-6"><div class="in"><div class="mini-vinyl" style="--lbl:#f2a"></div><div class="cv" data-mb="0f1b9e07-b38b-4bba-9794-55e0924d7177"></div><div class="edge"></div></div></div>
+        <p class="text-[15px]">IGOR</p><p class="text-[13px] muted mt-1">Tyler, the Creator · 2019</p><p class="mono text-[12px] mt-3 flex justify-between"><span class="brass">LP · M</span><span>€34</span></p></div>
     </div>
   </section>
 
-  <!-- NEW DROPS -->
-  <section class="px-10 pb-24">
-    <div class="flex items-end justify-between mb-10 border-b hairline pb-6">
-      <h2 class="serif text-7xl">Fresh in the <i class="text-[var(--label)]">crate</i></h2>
-      <div class="flex gap-2 text-sm"><span class="chip on">All</span><span class="chip">Hip-hop</span><span class="chip">Jazz</span><span class="chip">Soul</span><span class="chip">Electronic</span></div>
-    </div>
-    <div class="grid grid-cols-5 gap-8">
-      <div><div class="sleeve-wrap mb-4"><div class="disc"></div><div class="cover cv-4"></div></div><p class="font-semibold">Midnight Marauders Pt. II</p><p class="text-sm text-[var(--muted)]">Northside Collective · 1994</p><p class="mono text-xs mt-2 flex justify-between"><span class="text-[var(--mustard)]">NM / VG+</span><span>42 €</span></p></div>
-      <div><div class="cover cv-2 mb-4"></div><p class="font-semibold">Golden Static</p><p class="text-sm text-[var(--muted)]">MF Doomsday · 2004</p><p class="mono text-xs mt-2 flex justify-between"><span class="text-[var(--mustard)]">M / M</span><span>35 €</span></p></div>
-      <div><div class="cover cv-7 mb-4"></div><p class="font-semibold">Blue Note Rooms</p><p class="text-sm text-[var(--muted)]">Ada Rhodes Quartet · 1962</p><p class="mono text-xs mt-2 flex justify-between"><span class="text-[var(--mustard)]">VG+ / VG</span><span>88 €</span></p></div>
-      <div><div class="cover cv-5 mb-4"></div><p class="font-semibold">Concrete Garden</p><p class="text-sm text-[var(--muted)]">J. Dilla Estate Tapes · 2001</p><p class="mono text-xs mt-2 flex justify-between"><span class="text-[var(--mustard)]">NM / NM</span><span>51 €</span></p></div>
-      <div><div class="cover cv-8 mb-4"></div><p class="font-semibold">Heatwave Funk</p><p class="text-sm text-[var(--muted)]">The Brass Union · 1976</p><p class="mono text-xs mt-2 flex justify-between"><span class="text-[var(--mustard)]">VG / G+</span><span>19 €</span></p></div>
+  <!-- CUSTOM SHOP feature, full bleed -->
+  <section class="relative h-[760px] overflow-hidden border-t hair">
+    <div class="absolute inset-y-0 right-0 w-[62%] photo" data-render="lp" data-light="lp2"></div>
+    <div class="absolute inset-0" style="background:linear-gradient(90deg,var(--bg) 38%,transparent 70%)"></div>
+    <div class="relative z-10 h-full flex flex-col justify-center px-12 max-w-[620px]">
+      <p class="eyebrow mb-6">Custom Shop · Electric</p>
+      <h2 class="display text-[72px]">Build the guitar<br>you already hear</h2>
+      <p class="mt-8 muted text-[16px] leading-relaxed">Body, top wood, pickups, bridge and finish. Every change renders live in 3D, price and lead time update with it</p>
+      <div class="mt-10 flex items-center gap-8"><a class="btn">Open the builder →</a><span class="mono text-[12px] muted">from €990 · 6 weeks</span></div>
     </div>
   </section>
 
-  <!-- CONFIGURATOR TEASER -->
-  <section class="mx-10 mb-24 rounded-[36px] bg-[var(--cream)] text-[var(--ink)] grid grid-cols-2 overflow-hidden">
-    <div class="p-14">
-      <p class="mono text-xs text-[var(--label)]">CUSTOM SHOP / 3D</p>
-      <h2 class="serif text-[96px] leading-[0.9] mt-4">Spec it.<br><i>Spin it.</i><br>Own it</h2>
-      <p class="mt-6 max-w-md text-lg">Pick the plinth wood, platter, tonearm and cartridge. Or the body, top, pickups and bridge of your next guitar. The model updates live, the price too</p>
-      <div class="mt-8 flex gap-3 flex-wrap text-sm">
-        <span class="chip !border-black/20">Walnut plinth</span><span class="chip !border-black/20">Acrylic platter</span><span class="chip !border-black/20">Humbuckers</span><span class="chip !border-black/20">Tremolo</span><span class="chip !border-black/20">Dreadnought</span>
-      </div>
-    </div>
-    <div class="relative bg-[#d9ccb4]">
-      <div class="absolute inset-0" style="background:radial-gradient(circle at 50% 60%,#f3ead9,transparent 60%)"></div>
-      <div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[460px] h-[300px] rounded-2xl bg-gradient-to-br from-[#6b4429] to-[#3b2414] shadow-[0_50px_60px_-20px_rgba(0,0,0,.5)] [transform:translate(-50%,-50%)_perspective(900px)_rotateX(52deg)_rotateZ(-18deg)]">
-        <div class="disc absolute left-6 top-4 w-[260px] h-[260px]"></div>
-      </div>
-      <div class="absolute bottom-8 left-8 right-8 flex justify-between mono text-xs">
-        <span>DRAG TO ROTATE ⟲</span><span class="font-semibold">Total · 1 840 €</span>
-      </div>
+  <!-- DEPARTMENTS: four photo tiles -->
+  <section class="grid grid-cols-2 gap-px" style="background:var(--line)">
+    <div class="relative h-[460px] photo" data-render="dj1210" data-light="tt300"><div class="absolute inset-0" style="background:linear-gradient(0deg,rgba(0,0,0,.7),transparent 60%)"></div><div class="absolute left-12 bottom-12 text-white"><p class="display text-[44px]">Turntables</p><p class="link mt-3" style="color:#d9b97f">Shop and build →</p></div></div>
+    <div class="relative h-[460px] photo" data-render="western"><div class="absolute inset-0" style="background:linear-gradient(0deg,rgba(0,0,0,.7),transparent 60%)"></div><div class="absolute left-12 bottom-12 text-white"><p class="display text-[44px]">Acoustic guitars</p><p class="link mt-3" style="color:#d9b97f">Dreadnought, concert, parlor →</p></div></div>
+  </section>
+
+  <!-- JOURNAL -->
+  <section class="px-12 py-28">
+    <div class="flex items-end justify-between mb-12"><h2 class="display text-[56px]">The Groove</h2><span class="eyebrow">Journal</span></div>
+    <div class="grid grid-cols-3 gap-8">
+      <div class="border hair"><div class="h-56 photo" data-mb="6b78c33a-64c4-3472-99e9-be45a392acb4" style="background-position:center 30%"></div><div class="p-7"><p class="eyebrow">Essay</p><p class="text-[20px] mt-3 leading-snug">Donuts at 20: why 31 tracks still feel unfinished on purpose</p><p class="link mt-6">Read →</p></div></div>
+      <div class="border hair"><div class="h-56 photo" data-render="tt300"></div><div class="p-7"><p class="eyebrow">Guide</p><p class="text-[20px] mt-3 leading-snug">Belt or direct drive: what actually changes in your room</p><p class="link mt-6">Read →</p></div></div>
+      <div class="border hair"><div class="h-56 photo" data-mb="77cf47ba-58cd-3f3d-a5f9-79bf89860421"></div><div class="p-7"><p class="eyebrow">Grading</p><p class="text-[20px] mt-3 leading-snug">NM, VG+, VG: how we grade every record by ear, not by eye</p><p class="link mt-6">Read →</p></div></div>
     </div>
   </section>
 
   <!-- FOOTER -->
-  <footer class="px-10 pt-20 pb-10 border-t hairline">
-    <div class="grid grid-cols-12 gap-8">
-      <div class="col-span-5">
-        <p class="serif text-5xl leading-tight">Get the Friday<br><i>drop list</i> first</p>
-        <div class="mt-6 flex border-b border-[var(--cream)]/40 pb-3 max-w-md"><span class="text-[var(--muted)] flex-1">your@email.com</span><span>Subscribe →</span></div>
-      </div>
-      <div class="col-span-2 text-sm space-y-2 text-[var(--paper)]/70"><p class="mono text-xs text-[var(--muted)] mb-4">SHOP</p><p>Records</p><p>Turntables</p><p>Guitars</p><p>Furniture</p></div>
-      <div class="col-span-2 text-sm space-y-2 text-[var(--paper)]/70"><p class="mono text-xs text-[var(--muted)] mb-4">CUSTOM</p><p>Deck builder</p><p>Guitar builder</p><p>Pressing service</p></div>
-      <div class="col-span-3 text-sm space-y-2 text-[var(--paper)]/70"><p class="mono text-xs text-[var(--muted)] mb-4">HELP</p><p>Grading guide</p><p>Shipping &amp; returns</p><p>API docs</p></div>
+  <footer class="px-12 pt-16 pb-10 border-t hair">
+    <div class="grid grid-cols-12 gap-8 text-[13px]">
+      <div class="col-span-3"><span class="text-[26px] font-light tracking-[-0.04em]">deadwax</span><p class="muted mt-4 leading-relaxed max-w-[220px]">Records, turntables and instruments. Etched in the runout since 2026</p></div>
+      <div class="col-span-2 space-y-3 muted"><p class="eyebrow mb-5" style="color:var(--fg)">Shop</p><p>Records</p><p>Turntables</p><p>Guitars</p><p>Furniture</p></div>
+      <div class="col-span-2 space-y-3 muted"><p class="eyebrow mb-5" style="color:var(--fg)">Custom Shop</p><p>Turntable builder</p><p>Guitar builder</p><p>Saved builds</p></div>
+      <div class="col-span-2 space-y-3 muted"><p class="eyebrow mb-5" style="color:var(--fg)">Help</p><p>Grading guide</p><p>Shipping</p><p>API</p></div>
+      <div class="col-span-3"><p class="eyebrow mb-5" style="color:var(--fg)">The Friday list</p><div class="flex border hair"><span class="flex-1 px-4 py-3 muted">Email address</span><span class="btn !py-3">Subscribe</span></div></div>
     </div>
-    <div class="mt-20 text-[230px] leading-none font-extrabold tracking-[-0.06em] stroke-text select-none">DEADWAX</div>
-    <div class="flex justify-between mono text-xs text-[var(--muted)] mt-4"><span>© 2026 Deadwax. Etched in the runout</span><span>DW-001-A ▲ STERLING</span></div>
+    <div class="mt-16 pt-6 border-t hair flex justify-between text-[12px] muted"><span>© 2026 Deadwax · student project, covers © their owners</span><span>Theme ◐ · EN</span></div>
   </footer>
 </div>
 </body>

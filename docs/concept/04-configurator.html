@@ -1,108 +1,63 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
-<title>Deadwax / concept / custom shop configurator</title>
+<title>Deadwax / concept v2 / custom shop</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <link rel="stylesheet" href="shared.css">
+<script src="concept.js"></script>
+<style>
+  .opt { border: 1px solid var(--line); padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; font-size: 14px; }
+  .opt.on { border-color: var(--fg); }
+  .sw { width: 34px; height: 34px; border-radius: 50%; }
+  .sw.on { outline: 1px solid var(--fg); outline-offset: 4px; }
+</style>
 </head>
-<body class="grain">
+<body>
 <div class="mx-auto max-w-[1440px] h-[1100px] flex flex-col">
-  <header class="flex items-center justify-between px-10 py-5 border-b hairline">
-    <div class="flex items-center gap-3"><div class="disc w-8 h-8"></div><span class="text-xl font-extrabold tracking-tight">DEADWAX</span><span class="mono text-xs text-[var(--label)] ml-3">CUSTOM SHOP</span></div>
-    <div class="flex gap-1 p-1 rounded-full bg-[var(--vinyl)] border hairline text-sm">
-      <span class="px-5 py-2 rounded-full">Turntable</span><span class="px-5 py-2 rounded-full">Acoustic</span><span class="px-5 py-2 rounded-full bg-[var(--cream)] text-[var(--ink)] font-semibold">Electric</span><span class="px-5 py-2 rounded-full">Record pressing</span>
-    </div>
-    <div class="flex items-center gap-3 text-sm"><span class="chip">↗ Share build</span><span class="chip">Save</span></div>
+  <header class="flex items-center justify-between px-12 py-6 border-b hair">
+    <div class="flex items-baseline gap-5"><span class="text-[26px] font-light tracking-[-0.04em]">deadwax</span><span class="eyebrow">Custom Shop</span></div>
+    <div class="flex text-[13px] border hair"><span class="px-6 py-2.5 muted">Turntable</span><span class="px-6 py-2.5 muted">Acoustic</span><span class="px-6 py-2.5 btn !py-2.5">Electric</span></div>
+    <div class="flex gap-6 text-[13px]"><span class="muted">Share</span><span class="muted">Save</span><span>Crate (2)</span></div>
   </header>
 
-  <div class="flex-1 grid grid-cols-12">
-    <!-- 3D viewport (react-three-fiber on the real site) -->
-    <div class="col-span-8 relative overflow-hidden" style="background:radial-gradient(circle at 50% 45%,#2a221c 0,#0d0b09 70%)">
-      <div class="absolute inset-x-0 bottom-0 h-1/3" style="background:linear-gradient(transparent,rgba(0,0,0,.5))"></div>
-      <!-- floor shadow -->
-      <div class="absolute left-1/2 top-[78%] -translate-x-1/2 w-[520px] h-10 rounded-[50%] bg-black/70 blur-xl"></div>
-      <svg class="absolute left-1/2 top-[48%] -translate-x-1/2 -translate-y-1/2 h-[720px] rotate-[-28deg] drop-shadow-[0_40px_40px_rgba(0,0,0,.6)]" viewBox="0 0 260 640">
-        <defs>
-          <linearGradient id="burst" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff7a3d"/><stop offset=".55" stop-color="#ff4f1a"/><stop offset="1" stop-color="#7a1c05"/></linearGradient>
-          <linearGradient id="neck" x1="0" x2="1"><stop offset="0" stop-color="#c58b52"/><stop offset="1" stop-color="#8a5a2e"/></linearGradient>
-          <linearGradient id="chrome" x1="0" x2="1"><stop offset="0" stop-color="#f4f4f4"/><stop offset=".5" stop-color="#9a9a9a"/><stop offset="1" stop-color="#e2e2e2"/></linearGradient>
-        </defs>
-        <!-- headstock + neck -->
-        <path d="M112 8 L148 2 L152 70 L112 74 Z" fill="#1a1512"/>
-        <g fill="url(#chrome)"><circle cx="106" cy="18" r="5"/><circle cx="106" cy="36" r="5"/><circle cx="106" cy="54" r="5"/><circle cx="158" cy="14" r="5"/><circle cx="158" cy="32" r="5"/><circle cx="158" cy="50" r="5"/></g>
-        <rect x="114" y="72" width="34" height="290" fill="url(#neck)"/>
-        <g stroke="#e9e2d2" stroke-width="1.2">
-          <line x1="114" x2="148" y1="100" y2="100"/><line x1="114" x2="148" y1="126" y2="126"/><line x1="114" x2="148" y1="150" y2="150"/><line x1="114" x2="148" y1="172" y2="172"/><line x1="114" x2="148" y1="192" y2="192"/><line x1="114" x2="148" y1="211" y2="211"/><line x1="114" x2="148" y1="229" y2="229"/><line x1="114" x2="148" y1="246" y2="246"/><line x1="114" x2="148" y1="262" y2="262"/><line x1="114" x2="148" y1="277" y2="277"/><line x1="114" x2="148" y1="291" y2="291"/></g>
-        <g fill="#f3ead9"><circle cx="131" cy="138" r="2.5"/><circle cx="131" cy="182" r="2.5"/><circle cx="131" cy="219" r="2.5"/><circle cx="131" cy="254" r="2.5"/></g>
-        <!-- offset body -->
-        <path d="M118 330 C 70 300, 20 320, 26 390 C 30 430, 60 440, 52 480 C 40 540, 70 620, 140 620 C 220 620, 250 560, 230 500 C 220 470, 236 450, 238 420 C 244 350, 200 300, 150 330 Z" fill="url(#burst)"/>
-        <path d="M118 330 C 70 300, 20 320, 26 390 C 30 430, 60 440, 52 480 C 40 540, 70 620, 140 620 C 220 620, 250 560, 230 500 C 220 470, 236 450, 238 420 C 244 350, 200 300, 150 330 Z" fill="none" stroke="#f3ead9" stroke-width="3" opacity=".9"/>
-        <!-- pickguard -->
-        <path d="M110 345 C 80 350, 70 390, 90 420 C 100 440, 80 470, 92 520 L 175 540 C 190 500, 175 470, 180 440 C 190 400, 175 360, 150 345 Z" fill="#141110" opacity=".92"/>
-        <!-- humbuckers -->
-        <g><rect x="106" y="372" width="50" height="26" rx="4" fill="#0b0a09" stroke="#3a332d"/><g fill="url(#chrome)"><circle cx="114" cy="385" r="2.2"/><circle cx="122" cy="385" r="2.2"/><circle cx="130" cy="385" r="2.2"/><circle cx="138" cy="385" r="2.2"/><circle cx="146" cy="385" r="2.2"/></g></g>
-        <g><rect x="106" y="430" width="50" height="26" rx="4" fill="#0b0a09" stroke="#3a332d"/><g fill="url(#chrome)"><circle cx="114" cy="443" r="2.2"/><circle cx="122" cy="443" r="2.2"/><circle cx="130" cy="443" r="2.2"/><circle cx="138" cy="443" r="2.2"/><circle cx="146" cy="443" r="2.2"/></g></g>
-        <!-- tremolo bridge + arm -->
-        <rect x="104" y="484" width="54" height="22" rx="3" fill="url(#chrome)"/>
-        <path d="M158 496 C 190 500, 205 520, 215 560" stroke="url(#chrome)" stroke-width="4" fill="none" stroke-linecap="round"/>
-        <!-- strings -->
-        <g stroke="#f4f4f4" stroke-width=".7" opacity=".85"><line x1="118" y1="74" x2="114" y2="496"/><line x1="123" y1="74" x2="121" y2="496"/><line x1="128" y1="74" x2="128" y2="496"/><line x1="134" y1="74" x2="135" y2="496"/><line x1="139" y1="74" x2="142" y2="496"/><line x1="144" y1="74" x2="149" y2="496"/></g>
-        <!-- knobs + switch -->
-        <g fill="url(#chrome)"><circle cx="196" cy="520" r="9"/><circle cx="182" cy="556" r="9"/><circle cx="160" cy="580" r="9"/></g>
-        <rect x="196" y="420" width="6" height="22" rx="3" fill="#f3ead9"/>
-      </svg>
-
-      <!-- hotspots -->
-      <div class="absolute left-[58%] top-[44%] flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-[var(--label)] ring-4 ring-[var(--label)]/30"></span><span class="mono text-[11px] bg-black/60 px-2 py-1 rounded">PICKUPS · HH</span></div>
-      <div class="absolute left-[30%] top-[66%] flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-[var(--cream)] ring-4 ring-white/20"></span><span class="mono text-[11px] bg-black/60 px-2 py-1 rounded">BODY · ALDER</span></div>
-
-      <div class="absolute left-8 top-8 mono text-xs text-[var(--muted)] leading-6">BUILD #DW-E-2291<br>OFFSET · 25.5" SCALE<br><span class="text-[var(--label)]">● LIVE PREVIEW</span></div>
-      <div class="absolute left-8 bottom-8 flex gap-2 text-xs mono"><span class="chip">⟲ DRAG</span><span class="chip">⇳ ZOOM</span><span class="chip on">FRONT</span><span class="chip">BACK</span><span class="chip">SIDE</span><span class="chip">AR ⌁</span></div>
-      <div class="absolute right-8 bottom-8 mono text-xs text-[var(--muted)]">three.js · react-three-fiber</div>
+  <div class="flex-1 grid grid-cols-12 min-h-0">
+    <!-- viewport: real glTF model, HDRI light, contact shadow (react-three-fiber) -->
+    <div class="col-span-8 relative overflow-hidden" style="background:radial-gradient(ellipse at 50% 45%, var(--bg-2), var(--bg) 70%)">
+      <div class="absolute inset-[6%] photo blend" data-render="lp" data-light="lp2" style="background-size:contain;background-repeat:no-repeat"></div>
+      <div class="absolute left-10 top-10"><p class="eyebrow">Build DW-E-2291</p><p class="mt-2 text-[28px] font-light">Single-cut, Standard</p></div>
+      <div class="absolute left-10 bottom-10 flex text-[12px] border hair"><span class="px-4 py-2 btn !py-2">Front</span><span class="px-4 py-2 muted">Back</span><span class="px-4 py-2 muted">Headstock</span><span class="px-4 py-2 muted">Detail</span></div>
+      <p class="absolute right-10 bottom-10 mono text-[11px] muted">DRAG TO ROTATE · SCROLL TO ZOOM</p>
     </div>
 
-    <!-- options -->
-    <aside class="col-span-4 border-l hairline flex flex-col">
-      <div class="flex-1 overflow-hidden px-8 py-7 space-y-6 text-sm">
-        <div class="flex justify-between mono text-xs text-[var(--muted)]"><span>STEP 3 / 6</span><span>━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━──────────────</span></div>
-        <div>
-          <p class="mono text-xs text-[var(--muted)] mb-3">01 · BODY SHAPE</p>
-          <div class="grid grid-cols-3 gap-2">
-            <div class="rounded-xl border-2 border-[var(--label)] p-3 text-center"><div class="h-12 mb-2 mx-auto w-8 rounded-[40%_40%_45%_45%] bg-[var(--label)]"></div>Offset</div>
-            <div class="rounded-xl border hairline p-3 text-center text-[var(--paper)]/70"><div class="h-12 mb-2 mx-auto w-9 rounded-[50%_50%_45%_45%] bg-white/20"></div>Single-cut</div>
-            <div class="rounded-xl border hairline p-3 text-center text-[var(--paper)]/70"><div class="h-12 mb-2 mx-auto w-8 rounded-[35%_35%_50%_50%] bg-white/20"></div>Double-cut</div>
-          </div>
-        </div>
-        <div>
-          <p class="mono text-xs text-[var(--muted)] mb-3">02 · BODY WOOD</p>
+    <aside class="col-span-4 border-l hair flex flex-col min-h-0">
+      <div class="flex-1 overflow-hidden px-10 py-8 space-y-8">
+        <div class="flex justify-between"><span class="eyebrow">Step 3 of 6</span><span class="eyebrow">Pickups</span></div>
+        <div><p class="eyebrow mb-3">Body shape</p>
+          <div class="grid grid-cols-3 gap-2 text-[13px] text-center">
+            <div class="opt !block muted">Offset<br><span class="mono text-[11px]">S-style</span></div>
+            <div class="opt on !block">Single-cut<br><span class="mono text-[11px] muted">LP-style</span></div>
+            <div class="opt !block muted">Double-cut<br><span class="mono text-[11px]">SG-style</span></div>
+          </div></div>
+        <div><p class="eyebrow mb-3">Body &amp; top</p>
           <div class="space-y-2">
-            <div class="flex justify-between items-center rounded-xl border-2 border-[var(--label)] px-4 py-3"><span><b>Solid alder</b> · <span class="text-[var(--muted)]">balanced, classic</span></span><span class="mono">+180 €</span></div>
-            <div class="flex justify-between items-center rounded-xl border hairline px-4 py-3 text-[var(--paper)]/70"><span><b>Swamp ash</b> · <span class="text-[var(--muted)]">bright, open grain</span></span><span class="mono">+260 €</span></div>
-            <div class="flex justify-between items-center rounded-xl border hairline px-4 py-3 text-[var(--paper)]/70"><span><b>Laminate + paint</b> · <span class="text-[var(--muted)]">budget</span></span><span class="mono">+0 €</span></div>
-          </div>
-        </div>
-        <div class="rounded-2xl bg-[var(--vinyl)] border-2 border-[var(--label)] p-5">
-          <p class="mono text-xs text-[var(--label)] mb-3">03 · PICKUPS — EDITING</p>
-          <div class="flex gap-2 mb-3"><span class="chip on">HH</span><span class="chip">SSS</span><span class="chip">HSS</span><span class="chip">P-90</span></div>
-          <p class="text-[var(--paper)]/70">Two humbuckers, coil split on tone knob. Thick and quiet, good for heavy stuff and jazz</p>
-        </div>
-        <div>
-          <p class="mono text-xs text-[var(--muted)] mb-3">04 · BRIDGE</p>
-          <div class="flex gap-2"><span class="chip on">Tremolo arm</span><span class="chip">Hardtail</span><span class="chip">Tune-o-matic</span></div>
-        </div>
-        <div>
-          <p class="mono text-xs text-[var(--muted)] mb-3">05 · FINISH</p>
-          <div class="flex gap-3">
-            <span class="w-9 h-9 rounded-full bg-[var(--label)] ring-2 ring-offset-2 ring-offset-[var(--ink)] ring-[var(--cream)]"></span><span class="w-9 h-9 rounded-full bg-[var(--mustard)]"></span><span class="w-9 h-9 rounded-full bg-[#2f6f6a]"></span><span class="w-9 h-9 rounded-full bg-[var(--cream)]"></span><span class="w-9 h-9 rounded-full bg-[#111]"></span><span class="w-9 h-9 rounded-full" style="background:linear-gradient(135deg,#d9a066,#5a2e12)"></span>
-          </div>
-        </div>
+            <div class="opt on"><span>Solid mahogany, flame maple top</span><span class="mono text-[12px]">+€420</span></div>
+            <div class="opt muted"><span>Solid mahogany, plain top</span><span class="mono text-[12px]">+€180</span></div>
+            <div class="opt muted"><span>Laminate, painted</span><span class="mono text-[12px]">€0</span></div>
+          </div></div>
+        <div><p class="eyebrow mb-3">Pickups</p>
+          <div class="grid grid-cols-4 gap-2 text-[13px] text-center"><div class="opt on !justify-center">HH</div><div class="opt muted !justify-center">P-90</div><div class="opt !justify-center" style="opacity:.35">SSS</div><div class="opt !justify-center" style="opacity:.35">HSS</div></div>
+          <p class="text-[12px] muted mt-3">SSS and HSS need a routed body: available on Offset only</p></div>
+        <div><p class="eyebrow mb-3">Bridge</p>
+          <div class="grid grid-cols-2 gap-2 text-[13px]"><div class="opt on">Tune-o-matic</div><div class="opt muted">Bigsby vibrato <span class="mono text-[12px]">+€260</span></div></div></div>
+        <div><p class="eyebrow mb-4">Finish</p>
+          <div class="flex gap-4"><span class="sw on" style="background:linear-gradient(135deg,#f5c542,#d9361b 60%,#5a0f06)"></span><span class="sw" style="background:linear-gradient(135deg,#f0d9a0,#b5793a)"></span><span class="sw" style="background:#111;border:1px solid #333"></span><span class="sw" style="background:#efe9dc"></span><span class="sw" style="background:#3b5e4b"></span></div>
+          <p class="text-[13px] mt-3">Heritage cherry sunburst</p></div>
       </div>
-      <div class="border-t hairline px-8 py-6 bg-[var(--vinyl)]">
-        <div class="flex justify-between text-sm text-[var(--muted)]"><span>Base · Offset S</span><span class="mono">990 €</span></div>
-        <div class="flex justify-between text-sm text-[var(--muted)]"><span>Alder + HH + tremolo</span><span class="mono">+420 €</span></div>
-        <div class="flex justify-between items-end mt-3"><div><p class="mono text-[10px] text-[var(--muted)]">TOTAL · BUILT IN 6 WEEKS</p><p class="serif text-5xl">1 410 €</p></div>
-        <a class="rounded-full bg-[var(--label)] text-[var(--ink)] px-7 py-4 font-semibold">Reserve build →</a></div>
+      <div class="border-t hair px-10 py-7">
+        <div class="flex justify-between text-[13px] muted"><span>Base, Single-cut</span><span class="mono">€1 190</span></div>
+        <div class="flex justify-between text-[13px] muted mt-1"><span>Flame top, HH, sunburst</span><span class="mono">+€540</span></div>
+        <div class="flex items-end justify-between mt-5"><div><p class="eyebrow">Total · ready in 7 weeks</p><p class="text-[40px] font-light tracking-tight mt-1">€1 730</p></div><a class="btn !py-4">Reserve build →</a></div>
       </div>
     </aside>
   </div>
