@@ -1,7 +1,11 @@
 import { useGLTF, useProgress } from "@react-three/drei";
 import { AnimatePresence, motion } from "motion/react";
 import { lazy, Suspense, useEffect, useMemo, useState } from "react";
-import { Link, useParams } from "react-router";
+import { Link, useNavigate, useParams } from "react-router";
+import { Notice, errorText } from "../components/Panels";
+import { api } from "../lib/api";
+import { requireUser } from "../lib/store";
+import type { Build } from "../lib/types";
 import { EASE } from "../components/Reveal";
 import { Strobe } from "../components/Strobe";
 import {
@@ -123,6 +127,9 @@ export default function Builder() {
   const [sel, setSel] = useState<Selections>(() => readUrl(model));
   const [notes, setNotes] = useState<string[]>([]);
   const [copied, setCopied] = useState(false);
+  const [reserving, setReserving] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const navigate = useNavigate();
 
   // another tab of the builder, start from its own defaults or its link
   useEffect(() => {
@@ -146,6 +153,20 @@ export default function Builder() {
     setSel(r.sel);
     setNotes(r.notes);
   };
+
+  // the server prices the build again from option codes and keeps it under a share code
+  const reserve = () =>
+    requireUser(async () => {
+      setReserving(true);
+      setError(null);
+      try {
+        const b = await api<Build>("/configurator/builds", { method: "POST", body: { model: model.code, selections: sel } });
+        navigate(`/checkout?build=${b.share_code}`);
+      } catch (e) {
+        setError(errorText(e));
+        setReserving(false);
+      }
+    });
 
   const copy = async () => {
     await navigator.clipboard.writeText(window.location.href);
@@ -252,10 +273,15 @@ export default function Builder() {
             <button onClick={copy} className="btn-ghost justify-center">
               {copied ? "Link copied" : "Copy build link"}
             </button>
-            <button className="btn justify-center" title="Orders open together with accounts">
-              Reserve build →
+            <button disabled={reserving} onClick={reserve} className="btn justify-center">
+              {reserving ? "Saving…" : "Reserve build →"}
             </button>
           </div>
+          {error && (
+            <div className="mt-3">
+              <Notice>{error}</Notice>
+            </div>
+          )}
         </div>
       </aside>
     </div>
