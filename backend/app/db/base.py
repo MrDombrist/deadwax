@@ -17,6 +17,9 @@ NAMING = {
 
 class Base(DeclarativeBase):
     metadata = MetaData(naming_convention=NAMING)
+    # server side defaults (created_at, computed columns) come back via RETURNING,
+    # so async code never trips over a lazy load right after insert
+    __mapper_args__ = {"eager_defaults": True}
 
 
 class UUIDPk:

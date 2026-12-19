@@ -34,6 +34,14 @@ class Settings(BaseSettings):
     auth_rate_limit_per_min: int = 20
     default_rate_limit_per_min: int = 240
 
+    # refresh cookie: Secure is off only in tests, httpx does not send secure cookies over http
+    refresh_cookie_name: str = "dw_refresh"
+    cookie_secure: bool = True
+    # behind vercel the client ip comes in x-forwarded-for, locally we take the socket peer
+    trust_proxy: bool = False
+
+    search_timeout_ms: int = 2000
+
     cors_origins: list[str] = ["http://localhost:5173"]
     max_body_bytes: int = 1_000_000
 
