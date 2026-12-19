@@ -1,4 +1,5 @@
 from collections.abc import AsyncIterator
+from uuid import uuid4
 
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
 from sqlalchemy.pool import NullPool
@@ -15,7 +16,11 @@ if settings.db_serverless:
     _engine_kw = {
         "echo": settings.db_echo,
         "poolclass": NullPool,
-        "connect_args": {"statement_cache_size": 0},
+        "connect_args": {
+            "statement_cache_size": 0,
+            # unique names, two requests on one pooled connection must not clash
+            "prepared_statement_name_func": lambda: f"__asyncpg_{uuid4()}__",
+        },
     }
 
 engine = create_async_engine(str(settings.database_url), **_engine_kw)

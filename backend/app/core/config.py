@@ -1,7 +1,8 @@
 from functools import lru_cache
-from typing import Literal
+from typing import Literal, Self
+from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
-from pydantic import Field, PostgresDsn, SecretStr, field_validator
+from pydantic import Field, PostgresDsn, SecretStr, field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -52,8 +53,16 @@ class Settings(BaseSettings):
         v = str(v)
         for prefix in ("postgres://", "postgresql://"):
             if v.startswith(prefix):
-                return "postgresql+asyncpg://" + v[len(prefix) :]
-        return v
+                v = "postgresql+asyncpg://" + v[len(prefix) :]
+        # neon puts libpq options in the url, asyncpg knows only ssl
+        parts = urlsplit(v)
+        query = []
+        for k, val in parse_qsl(parts.query):
+            if k == "sslmode":
+                query.append(("ssl", val))
+            elif k != "channel_binding":
+                query.append((k, val))
+        return urlunsplit(parts._replace(query=urlencode(query)))
 
     @field_validator("jwt_secret")
     @classmethod
@@ -61,6 +70,12 @@ class Settings(BaseSettings):
         if len(v.get_secret_value()) < 32:
             raise ValueError("DW_JWT_SECRET must be at least 32 characters")
         return v
+
+    @model_validator(mode="after")
+    def real_secret_in_production(self) -> Self:
+        if self.is_production and "change-me" in self.jwt_secret.get_secret_value():
+            raise ValueError("set DW_JWT_SECRET, the default one is public in the repo")
+        return self
 
     @property
     def is_production(self) -> bool:
