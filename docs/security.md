@@ -14,8 +14,7 @@ browser ──► CDN / host (TLS, HSTS) ──► FastAPI
                                         ├─ Pydantic v2 schemas          extra="forbid", strict types
                                         ├─ Services                     ownership checks, price recompute
                                         └─ SQLAlchemy 2.0               bound parameters only
-                                              ├─ PostgreSQL            least-privilege role
-                                              └─ Elasticsearch         DSL queries, no query_string
+                                              └─ PostgreSQL            least-privilege role, FTS + pg_trgm
 ```
 
 ## Threats and what stops them
@@ -23,7 +22,7 @@ browser ──► CDN / host (TLS, HSTS) ──► FastAPI
 | Threat | Where it is handled | How |
 |---|---|---|
 | SQL injection | `app/db`, every repository | Only SQLAlchemy ORM / Core with bound params. No `text()` with f-strings. Ruff rules `S608` (bandit) fail the build if string-built SQL appears. Sort fields come from an allowlist, never from raw input |
-| Search injection (Elasticsearch) | `app/search` | User text goes only into `multi_match` / `simple_query_string`, which can not run scripts or wildcard bombs. Query length capped at 120 chars, ES timeout 2 s |
+| Search abuse | `app/services/search.py` | User text goes only into `websearch_to_tsquery` and `similarity()` as bound params, so tsquery syntax errors and injection are impossible. Query length capped at 120 chars, `statement_timeout` 2 s |
 | Brute force on login | `app/security/ratelimit.py`, `app/services/auth.py` | Two counters: per IP (20 req / min on auth routes) and per account (5 failed logins then 15 min lockout, doubles on repeat). Answer is `429` with `Retry-After` |
 | Credential stuffing | `app/services/auth.py` | Same generic error for wrong email and wrong password. For an unknown email we still verify against a dummy Argon2 hash, so response time does not leak who is registered |
 | Weak passwords | `app/schemas/auth.py` | Min 10 chars, must not be in the bundled top common passwords list, must not contain the email |
