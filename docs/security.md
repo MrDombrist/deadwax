@@ -14,16 +14,16 @@ browser ──► CDN / host (TLS, HSTS) ──► FastAPI
                                         ├─ Pydantic v2 schemas          extra="forbid", strict types
                                         ├─ Services                     ownership checks, price recompute
                                         └─ SQLAlchemy 2.0               bound parameters only
-                                              └─ PostgreSQL            least-privilege role, FTS + pg_trgm
+                                              └─ PostgreSQL            constraints, FTS + pg_trgm
 ```
 
 ## Threats and what stops them
 
 | Threat | Where it is handled | How |
 |---|---|---|
-| SQL injection | `app/db`, every repository | Only SQLAlchemy ORM / Core with bound params. No `text()` with f-strings. Ruff rules `S608` (bandit) fail the build if string-built SQL appears. Sort fields come from an allowlist, never from raw input |
+| SQL injection | `app/db`, every repository | Only SQLAlchemy ORM / Core with bound params. No `text()` with f-strings. Ruff with bandit rules (`S608`) flags string-built SQL. Sort fields come from an allowlist, never from raw input |
 | Search abuse | `app/services/catalog.py` | User text goes only into `websearch_to_tsquery` and `similarity()` as bound params, so tsquery syntax errors and injection are impossible. Query length capped at 120 chars, `statement_timeout` 2 s |
-| Brute force on login | `app/security/ratelimit.py`, `app/services/auth.py` | Two counters: per IP (20 req / min on auth routes) and per account (5 failed logins then 15 min lockout, doubles on repeat). Answer is `429` with `Retry-After` |
+| Brute force on login | `app/security/ratelimit.py`, `app/services/auth.py` | Two counters: per IP (20 req / min on auth routes) and per account (5 failed logins then 15 min lockout, doubles on repeat). Answer is `429` with `Retry-After`. On Vercel every warm instance keeps its own IP counter, the account lockout lives in the database and holds everywhere |
 | Credential stuffing | `app/services/auth.py` | Same generic error for wrong email and wrong password. For an unknown email we still verify against a dummy Argon2 hash, so response time does not leak who is registered |
 | Weak passwords | `app/security/passwords.py` | Min 10 chars, must not be in the bundled top common passwords list, must not contain the email |
 | Password storage | `app/security/passwords.py` | Argon2id (pwdlib), automatic rehash when parameters change |
@@ -31,17 +31,17 @@ browser ──► CDN / host (TLS, HSTS) ──► FastAPI
 | Refresh token replay | `app/services/auth.py` | Rotation on every refresh. Reuse of an old token revokes the whole token family (all sessions of that login) |
 | JWT tricks (`alg=none`, key confusion) | `app/security/tokens.py` | Algorithm is pinned on decode, `iss`, `aud`, `exp`, `type` claims are required |
 | CSRF | cookies + CORS | Refresh cookie is `SameSite=Strict` and scoped to `/api/v1/auth`. All other calls use `Authorization: Bearer`, which browsers never attach by themselves. CORS allowlist, no `*` with credentials |
-| XSS | frontend + headers | React escapes output, `dangerouslySetInnerHTML` is banned by eslint. Strict CSP (`default-src 'self'`), review text is stored as plain text |
+| XSS | frontend + headers | React escapes output and the code has no `dangerouslySetInnerHTML`. API answers carry `default-src 'none'` CSP, review text is stored and shown as plain text |
 | Clickjacking | headers | `frame-ancestors 'none'`, `X-Frame-Options: DENY` |
 | Mass assignment | `app/schemas` | Separate Create / Update / Read schemas, `extra="forbid"`. A user can not send `is_admin` or `price` and have it saved |
-| IDOR / BOLA | services | Orders, builds, addresses are always loaded with `owner_id = current_user.id`. Public ids are UUIDs, not sequential ints |
+| IDOR / BOLA | services | Orders and builds are always loaded together with the owner id of the current user, someone else's id answers 404. Public ids are UUIDs, not sequential ints |
 | Price tampering in configurator | `app/services/configurator.py` | The client sends only option codes. Price, compatibility rules and lead time are recomputed on the server every time, client totals are ignored |
 | Inventory abuse / scalping bots | `app/services/orders.py` | Rate limit on checkout, row lock (`SELECT ... FOR UPDATE`) when reserving the last copy of a record |
 | Huge payloads / slow requests | middleware | 1 MB body limit, pagination max 100, Uvicorn timeouts |
 | ReDoS | everywhere | No user supplied regex anywhere, validation via Pydantic constraints |
 | SSRF | everywhere | The API never fetches URLs from user input |
-| Secrets in git | repo | Settings only from env (pydantic-settings), `.env` is ignored, `gitleaks` runs in pre-commit and CI |
-| Vulnerable dependencies | CI | `poetry.lock` + `pip-audit`, `npm audit`, Dependabot. GitHub Actions pinned by SHA |
+| Secrets in git | repo | Settings only from env (pydantic-settings), `.env` is ignored, in production the app refuses to start with the default JWT secret |
+| Vulnerable dependencies | lock files | `poetry.lock` and `package-lock.json` pin every version. Before a release: `pip-audit` and `npm audit` (no CI yet) |
 | Info leaks in errors | `app/core/errors.py` | One error format, no stack traces in production, request id in every response for support |
 | Admin actions | `app/models/audit.py` | Audit log for every admin write: who, what, when, from which IP |
 
