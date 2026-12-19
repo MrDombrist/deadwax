@@ -18,7 +18,10 @@ A full stack shop with a 3D Custom Shop, built on FastAPI, SQLAlchemy 2, Postgre
 ![Tests](https://img.shields.io/badge/tests-62%20passing-2ea44f)
 ![License](https://img.shields.io/badge/license-MIT-black)
 
-<img src="docs/assets/concept-01-home-dark.png" alt="Deadwax home page, dark theme" width="100%">
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="docs/assets/home-light.jpg">
+  <img src="docs/assets/home-dark.jpg" alt="Deadwax home page" width="100%">
+</picture>
 
 </div>
 
@@ -31,6 +34,7 @@ A full stack shop with a 3D Custom Shop, built on FastAPI, SQLAlchemy 2, Postgre
 ## Contents
 
 - [What is inside](#what-is-inside)
+- [A look around](#a-look-around)
 - [Stack, and why](#stack-and-why)
 - [Architecture](#architecture)
 - [Run it locally](#run-it-locally)
@@ -55,6 +59,21 @@ A full stack shop with a 3D Custom Shop, built on FastAPI, SQLAlchemy 2, Postgre
 | **Orders** | cart, wishlist, checkout with a row lock on the last copy, demo payment, cancel with restock |
 | **Reviews** | one per product, a *verified buyer* badge when the author has a paid order |
 | **Admin API** | dashboard numbers, products, orders with a status machine, users, and an audit log of every admin write |
+
+## A look around
+
+<table>
+<tr>
+<td width="50%"><img src="docs/assets/catalog.jpg" alt="Record catalog with genre and grade filters"><br><sub>Catalog: genres, media grade, stock filter</sub></td>
+<td width="50%"><img src="docs/assets/record.jpg" alt="Record page"><br><sub>Record page: the disc slides out of the sleeve on hover</sub></td>
+</tr>
+<tr>
+<td width="50%"><img src="docs/assets/builder-guitar.jpg" alt="Custom Shop, electric guitar"><br><sub>Custom Shop: electric guitar, price checked by the server</sub></td>
+<td width="50%"><img src="docs/assets/builder-turntable.jpg" alt="Custom Shop, turntable"><br><sub>Custom Shop: turntable, drag to turn and scroll to zoom</sub></td>
+</tr>
+</table>
+
+The header image follows your GitHub theme, the site has the same light and dark pair
 
 ## Stack, and why
 
@@ -144,105 +163,106 @@ Base path `/api/v1`. Every error has the same shape:
 ```
 
 Lists are paginated with `?page=1&size=24` (size up to 100) and answer `{ items, total, page, size }`.
-🔓 public · 🔑 `Authorization: Bearer <access token>` · 🛡️ admin only · ⏱ own rate limit per IP
+Access: **public** needs nothing, **user** needs `Authorization: Bearer <access token>`, **admin** needs an admin account.
+A number like `60/min` is a per IP rate limit of that endpoint, **limited** means it has a tight one of its own
 
 ### Health
 
-| Method | Path | | What it does |
+| Method | Path | Access | What it does |
 |---|---|---|---|
-| `GET` | `/health` | 🔓 | Liveness and a `select 1` to the database |
+| `GET` | `/health` | public | Liveness and a `select 1` to the database |
 
-### Auth ⏱ 20 / min
+### Auth, 20 requests a minute per IP
 
-| Method | Path | | What it does |
+| Method | Path | Access | What it does |
 |---|---|---|---|
-| `POST` | `/auth/register` | 🔓 | Create an account and sign in. Password rules: 10+ chars, not a common one, not your email |
-| `POST` | `/auth/login` | 🔓 | Access token in the body, refresh token in an `HttpOnly` cookie. 5 misses lock the account for 15 min, then 30, 60… up to 24 h |
-| `POST` | `/auth/refresh` | 🔓 | Swap the cookie for a new access token. The cookie rotates, an old one used again revokes the whole session family |
-| `POST` | `/auth/logout` | 🔓 | End this session, clear the cookie |
-| `POST` | `/auth/logout-all` | 🔑 | End every session of the account |
+| `POST` | `/auth/register` | public | Create an account and sign in. Password rules: 10+ chars, not a common one, not your email |
+| `POST` | `/auth/login` | public | Access token in the body, refresh token in an `HttpOnly` cookie. 5 misses lock the account for 15 min, then 30, 60… up to 24 h |
+| `POST` | `/auth/refresh` | public | Swap the cookie for a new access token. The cookie rotates, an old one used again revokes the whole session family |
+| `POST` | `/auth/logout` | public | End this session, clear the cookie |
+| `POST` | `/auth/logout-all` | user | End every session of the account |
 
 ### Me
 
-| Method | Path | | What it does |
+| Method | Path | Access | What it does |
 |---|---|---|---|
-| `GET` | `/me` | 🔑 | Who am I |
-| `PATCH` | `/me` | 🔑 | Change display name |
-| `POST` | `/me/password` | 🔑 ⏱ | Change password, every other session is signed out |
-| `DELETE` | `/me` | 🔑 ⏱ | Delete the account with password confirmation. Personal data is wiped, orders stay for accounting |
+| `GET` | `/me` | user | Who am I |
+| `PATCH` | `/me` | user | Change display name |
+| `POST` | `/me/password` | user, limited | Change password, every other session is signed out |
+| `DELETE` | `/me` | user, limited | Delete the account with password confirmation. Personal data is wiped, orders stay for accounting |
 
 ### Catalog
 
-| Method | Path | | What it does |
+| Method | Path | Access | What it does |
 |---|---|---|---|
-| `GET` | `/products` | 🔓 | Browse. Filters: `kind`, `genre`, `artist`, `min_price`, `max_price`, `year_from`, `year_to`, `min_grade`, `in_stock`. Sort: `newest`, `price_asc`, `price_desc`, `title`, `year` |
-| `GET` | `/products/{slug}` | 🔓 | One product with record details, tracklist, genres and average rating |
-| `GET` | `/products/{slug}/related` | 🔓 | Same artist first, then same genre, then same kind |
-| `GET` | `/search?q=` | 🔓 ⏱ 60 / min | Full text search with typo tolerance, ranked |
-| `GET` | `/search/suggest?q=` | 🔓 ⏱ 120 / min | Typeahead: products and artists by prefix |
-| `GET` | `/genres` | 🔓 | Genres with how many products each has |
-| `GET` | `/artists` | 🔓 | Artists A to Z |
-| `GET` | `/artists/{slug}` | 🔓 | Artist with bio and every record of theirs in the shop |
+| `GET` | `/products` | public | Browse. Filters: `kind`, `genre`, `artist`, `min_price`, `max_price`, `year_from`, `year_to`, `min_grade`, `in_stock`. Sort: `newest`, `price_asc`, `price_desc`, `title`, `year` |
+| `GET` | `/products/{slug}` | public | One product with record details, tracklist, genres and average rating |
+| `GET` | `/products/{slug}/related` | public | Same artist first, then same genre, then same kind |
+| `GET` | `/search?q=` | public, 60/min | Full text search with typo tolerance, ranked |
+| `GET` | `/search/suggest?q=` | public, 120/min | Typeahead: products and artists by prefix |
+| `GET` | `/genres` | public | Genres with how many products each has |
+| `GET` | `/artists` | public | Artists A to Z |
+| `GET` | `/artists/{slug}` | public | Artist with bio and every record of theirs in the shop |
 
 ### Cart and wishlist
 
-| Method | Path | | What it does |
+| Method | Path | Access | What it does |
 |---|---|---|---|
-| `GET` | `/me/cart` | 🔑 | Lines, count and subtotal counted on the server, `available: false` if stock dropped |
-| `PUT` | `/me/cart/{product_id}` | 🔑 | Set quantity (1 to 10), checked against stock. One upsert, no read then write race |
-| `DELETE` | `/me/cart/{product_id}` | 🔑 | Remove one product |
-| `DELETE` | `/me/cart` | 🔑 | Empty the cart |
-| `GET` | `/me/wishlist` | 🔑 | Saved for later |
-| `PUT` | `/me/wishlist/{product_id}` | 🔑 | Save a product, idempotent |
-| `DELETE` | `/me/wishlist/{product_id}` | 🔑 | Forget it |
+| `GET` | `/me/cart` | user | Lines, count and subtotal counted on the server, `available: false` if stock dropped |
+| `PUT` | `/me/cart/{product_id}` | user | Set quantity (1 to 10), checked against stock. One upsert, no read then write race |
+| `DELETE` | `/me/cart/{product_id}` | user | Remove one product |
+| `DELETE` | `/me/cart` | user | Empty the cart |
+| `GET` | `/me/wishlist` | user | Saved for later |
+| `PUT` | `/me/wishlist/{product_id}` | user | Save a product, idempotent |
+| `DELETE` | `/me/wishlist/{product_id}` | user | Forget it |
 
 ### Reviews
 
-| Method | Path | | What it does |
+| Method | Path | Access | What it does |
 |---|---|---|---|
-| `GET` | `/products/{slug}/reviews` | 🔓 | Newest first, each with a `verified` flag |
-| `POST` | `/products/{slug}/reviews` | 🔑 ⏱ | One review per product per account, a second one is `409` |
-| `PATCH` | `/reviews/{review_id}` | 🔑 | Edit my review |
-| `DELETE` | `/reviews/{review_id}` | 🔑 | Delete my review. An admin can delete any, and it goes to the audit log |
+| `GET` | `/products/{slug}/reviews` | public | Newest first, each with a `verified` flag |
+| `POST` | `/products/{slug}/reviews` | user, limited | One review per product per account, a second one is `409` |
+| `PATCH` | `/reviews/{review_id}` | user | Edit my review |
+| `DELETE` | `/reviews/{review_id}` | user | Delete my review. An admin can delete any, and it goes to the audit log |
 
 ### Custom Shop
 
-| Method | Path | | What it does |
+| Method | Path | Access | What it does |
 |---|---|---|---|
-| `GET` | `/configurator/models` | 🔓 | What the shop builds, with base price and lead time |
-| `GET` | `/configurator/models/{code}` | 🔓 | Every option group, option and compatibility rule of a model |
-| `POST` | `/configurator/quote` | 🔓 ⏱ 120 / min | Price, lead time and problems of a combination, counted by the server |
-| `POST` | `/configurator/builds` | 🔓 / 🔑 ⏱ 30 / min | Save a build and get an 8 char share code, works without an account |
-| `GET` | `/configurator/builds/{share_code}` | 🔓 | Open a shared build: saved price, current price, is it still buildable |
-| `GET` | `/configurator/me/builds` | 🔑 | My builds |
-| `POST` | `/configurator/builds/{share_code}/claim` | 🔑 | Keep a build that was saved before sign in |
-| `DELETE` | `/configurator/builds/{share_code}` | 🔑 | Delete my build, refused once it is in an order |
+| `GET` | `/configurator/models` | public | What the shop builds, with base price and lead time |
+| `GET` | `/configurator/models/{code}` | public | Every option group, option and compatibility rule of a model |
+| `POST` | `/configurator/quote` | public, 120/min | Price, lead time and problems of a combination, counted by the server |
+| `POST` | `/configurator/builds` | public or user, 30/min | Save a build and get an 8 char share code, works without an account |
+| `GET` | `/configurator/builds/{share_code}` | public | Open a shared build: saved price, current price, is it still buildable |
+| `GET` | `/configurator/me/builds` | user | My builds |
+| `POST` | `/configurator/builds/{share_code}/claim` | user | Keep a build that was saved before sign in |
+| `DELETE` | `/configurator/builds/{share_code}` | user | Delete my build, refused once it is in an order |
 
 ### Orders
 
-| Method | Path | | What it does |
+| Method | Path | Access | What it does |
 |---|---|---|---|
-| `POST` | `/orders` | 🔑 ⏱ 10 / min | Checkout. Cart lines and up to 5 builds become one order, stock is taken under a row lock |
-| `GET` | `/orders` | 🔑 | My orders |
-| `GET` | `/orders/{order_id}` | 🔑 | One of my orders, someone else's is `404` |
-| `POST` | `/orders/{order_id}/pay` | 🔑 | Demo payment: `pending` to `paid`, no money moves |
-| `POST` | `/orders/{order_id}/cancel` | 🔑 | Cancel before production, stock goes back |
+| `POST` | `/orders` | user, 10/min | Checkout. Cart lines and up to 5 builds become one order, stock is taken under a row lock |
+| `GET` | `/orders` | user | My orders |
+| `GET` | `/orders/{order_id}` | user | One of my orders, someone else's is `404` |
+| `POST` | `/orders/{order_id}/pay` | user | Demo payment: `pending` to `paid`, no money moves |
+| `POST` | `/orders/{order_id}/cancel` | user | Cancel before production, stock goes back |
 
 ### Admin
 
-| Method | Path | | What it does |
+| Method | Path | Access | What it does |
 |---|---|---|---|
-| `GET` | `/admin/stats` | 🛡️ | Users, products, revenue, orders by status, products with 1 or 2 left, best sellers |
-| `GET` | `/admin/products` | 🛡️ | Every product, hidden ones too |
-| `POST` | `/admin/products` | 🛡️ | Add hardware or accessories |
-| `PATCH` | `/admin/products/{product_id}` | 🛡️ | Price, stock, text, visibility. Audit keeps before and after |
-| `DELETE` | `/admin/products/{product_id}` | 🛡️ | Hide. Old orders point at it, so it is never hard deleted |
-| `GET` | `/admin/orders` | 🛡️ | All orders, filter by status |
-| `GET` | `/admin/orders/{order_id}` | 🛡️ | Any order |
-| `PATCH` | `/admin/orders/{order_id}/status` | 🛡️ | Move along `pending → paid → in_production → shipped → delivered`, or cancel. Illegal moves are `409` |
-| `GET` | `/admin/users` | 🛡️ | Search accounts by email or name |
-| `PATCH` | `/admin/users/{user_id}` | 🛡️ | Block, unblock, unlock, change role. An admin can not demote or block themself |
-| `GET` | `/admin/audit` | 🛡️ | Logins, lockouts, token reuse, every admin write, with IP |
+| `GET` | `/admin/stats` | admin | Users, products, revenue, orders by status, products with 1 or 2 left, best sellers |
+| `GET` | `/admin/products` | admin | Every product, hidden ones too |
+| `POST` | `/admin/products` | admin | Add hardware or accessories |
+| `PATCH` | `/admin/products/{product_id}` | admin | Price, stock, text, visibility. Audit keeps before and after |
+| `DELETE` | `/admin/products/{product_id}` | admin | Hide. Old orders point at it, so it is never hard deleted |
+| `GET` | `/admin/orders` | admin | All orders, filter by status |
+| `GET` | `/admin/orders/{order_id}` | admin | Any order |
+| `PATCH` | `/admin/orders/{order_id}/status` | admin | Move along `pending → paid → in_production → shipped → delivered`, or cancel. Illegal moves are `409` |
+| `GET` | `/admin/users` | admin | Search accounts by email or name |
+| `PATCH` | `/admin/users/{user_id}` | admin | Block, unblock, unlock, change role. An admin can not demote or block themself |
+| `GET` | `/admin/audit` | admin | Logins, lockouts, token reuse, every admin write, with IP |
 
 <details>
 <summary><b>Try it with curl</b></summary>
