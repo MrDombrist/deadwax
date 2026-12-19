@@ -1,0 +1,64 @@
+from functools import lru_cache
+from typing import Literal
+
+from pydantic import Field, PostgresDsn, SecretStr, field_validator
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+
+class Settings(BaseSettings):
+    """All config comes from env vars (or .env locally). Nothing secret is hardcoded"""
+
+    model_config = SettingsConfigDict(env_file=".env", env_prefix="DW_", extra="ignore")
+
+    env: Literal["local", "test", "production"] = "local"
+    project_name: str = "Deadwax API"
+    api_prefix: str = "/api/v1"
+
+    database_url: PostgresDsn = Field(
+        default=PostgresDsn("postgresql+asyncpg://deadwax:deadwax@127.0.0.1:5433/deadwax")
+    )
+    db_echo: bool = False
+    # true on vercel: no local pool, neon pooler does it
+    db_serverless: bool = False
+
+    jwt_secret: SecretStr = SecretStr("change-me-in-env-at-least-32-characters!")
+    jwt_algorithm: Literal["HS256"] = "HS256"
+    jwt_issuer: str = "deadwax"
+    jwt_audience: str = "deadwax-web"
+    access_token_ttl_min: int = 15
+    refresh_token_ttl_days: int = 14
+
+    # brute force protection
+    login_max_failures: int = 5
+    login_lockout_min: int = 15
+    auth_rate_limit_per_min: int = 20
+    default_rate_limit_per_min: int = 240
+
+    cors_origins: list[str] = ["http://localhost:5173"]
+    max_body_bytes: int = 1_000_000
+
+    @field_validator("database_url", mode="before")
+    @classmethod
+    def force_async_driver(cls, v: str) -> str:
+        # hosts like neon or render give plain postgres:// urls
+        v = str(v)
+        for prefix in ("postgres://", "postgresql://"):
+            if v.startswith(prefix):
+                return "postgresql+asyncpg://" + v[len(prefix) :]
+        return v
+
+    @field_validator("jwt_secret")
+    @classmethod
+    def secret_long_enough(cls, v: SecretStr) -> SecretStr:
+        if len(v.get_secret_value()) < 32:
+            raise ValueError("DW_JWT_SECRET must be at least 32 characters")
+        return v
+
+    @property
+    def is_production(self) -> bool:
+        return self.env == "production"
+
+
+@lru_cache
+def get_settings() -> Settings:
+    return Settings()
