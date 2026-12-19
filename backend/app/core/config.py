@@ -1,9 +1,14 @@
+import hashlib
+import hmac
+import os
 from functools import lru_cache
 from typing import Literal, Self
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
-from pydantic import Field, PostgresDsn, SecretStr, field_validator, model_validator
+from pydantic import AliasChoices, Field, PostgresDsn, SecretStr, field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
+
+LOCAL_DB = "postgresql+asyncpg://deadwax:deadwax@127.0.0.1:5433/deadwax"
 
 
 class Settings(BaseSettings):
@@ -15,9 +20,18 @@ class Settings(BaseSettings):
     project_name: str = "Deadwax API"
     api_prefix: str = "/api/v1"
 
+    # DATABASE_URL is what the neon integration of vercel puts in the project
     database_url: PostgresDsn = Field(
-        default=PostgresDsn("postgresql+asyncpg://deadwax:deadwax@127.0.0.1:5433/deadwax")
+        default=PostgresDsn(LOCAL_DB),
+        validation_alias=AliasChoices("DW_DATABASE_URL", "DATABASE_URL"),
     )
+    # direct (not pooled) connection for migrations, neon gives it as DATABASE_URL_UNPOOLED
+    migration_database_url: str | None = Field(
+        default=None,
+        validation_alias=AliasChoices("DW_MIGRATION_DATABASE_URL", "DATABASE_URL_UNPOOLED"),
+    )
+    # migrate and seed an empty database on the first request, on by itself on vercel
+    auto_migrate: bool = False
     db_echo: bool = False
     # true on vercel: no local pool, neon pooler does it
     db_serverless: bool = False
@@ -46,9 +60,11 @@ class Settings(BaseSettings):
     cors_origins: list[str] = ["http://localhost:5173"]
     max_body_bytes: int = 1_000_000
 
-    @field_validator("database_url", mode="before")
+    @field_validator("database_url", "migration_database_url", mode="before")
     @classmethod
-    def force_async_driver(cls, v: str) -> str:
+    def force_async_driver(cls, v: str | None) -> str | None:
+        if v is None:
+            return None
         # hosts like neon or render give plain postgres:// urls
         v = str(v)
         for prefix in ("postgres://", "postgresql://"):
@@ -72,7 +88,24 @@ class Settings(BaseSettings):
         return v
 
     @model_validator(mode="after")
+    def vercel_defaults(self) -> Self:
+        # vercel sets VERCEL=1 in its functions, no need to set the same flags by hand
+        if os.environ.get("VERCEL"):
+            self.env = "production"
+            self.db_serverless = True
+            self.trust_proxy = True
+            self.auto_migrate = True
+        return self
+
+    @model_validator(mode="after")
     def real_secret_in_production(self) -> Self:
+        default = "change-me" in self.jwt_secret.get_secret_value()
+        db = str(self.database_url)
+        if self.is_production and default and db != LOCAL_DB:
+            # no extra secret to copy around: the signing key comes from the database
+            # password the host already keeps secret. DW_JWT_SECRET overrides it
+            key = hmac.new(db.encode(), b"deadwax-jwt-v1", hashlib.sha256).hexdigest()
+            self.jwt_secret = SecretStr(key)
         if self.is_production and "change-me" in self.jwt_secret.get_secret_value():
             raise ValueError("set DW_JWT_SECRET, the default one is public in the repo")
         return self

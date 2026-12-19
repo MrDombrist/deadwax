@@ -2,13 +2,15 @@ import logging
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
 
 from app.api.v1.router import api_router
 from app.core.config import get_settings
 from app.core.errors import register_error_handlers
 from app.core.middleware import BodySizeLimitMiddleware, SecurityHeadersMiddleware
+from app.db.bootstrap import ensure_ready
 from app.db.session import engine
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s %(message)s")
@@ -43,6 +45,21 @@ def create_app() -> FastAPI:
         max_age=600,
     )
     app.add_middleware(BodySizeLimitMiddleware, max_bytes=settings.max_body_bytes)
+
+    if settings.auto_migrate:
+
+        @app.middleware("http")
+        async def database_ready(request: Request, call_next):
+            try:
+                await ensure_ready()
+            except Exception:
+                logging.getLogger("deadwax.bootstrap").exception("database is not ready")
+                return JSONResponse(
+                    {"error": {"code": "starting", "message": "Starting up, try again"}},
+                    status_code=503,
+                    headers={"Retry-After": "5"},
+                )
+            return await call_next(request)
 
     register_error_handlers(app)
     app.include_router(api_router, prefix=settings.api_prefix)

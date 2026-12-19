@@ -312,6 +312,10 @@ the API is one Vercel Python function, the data lives in Neon serverless Postgre
 The site proxies `/api`, so for the browser both are one origin. Secrets exist only as
 environment variables of the hosts, the repository has none.
 
+A fresh database needs no manual step: on the first request the API takes a Postgres
+advisory lock, runs the Alembic migrations and the seed, so parallel cold starts wait for
+one of them instead of racing.
+
 ## Project layout
 
 ```

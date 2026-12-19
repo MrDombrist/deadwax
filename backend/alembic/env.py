@@ -16,7 +16,8 @@ config = context.config
 
 # Interpret the config file for Python logging.
 # This line sets up loggers basically.
-if config.config_file_name is not None:
+# the app runs migrations itself on vercel and keeps its own logging setup
+if config.config_file_name is not None and not config.attributes.get("keep_logging"):
     fileConfig(config.config_file_name)
 
 # add your model's MetaData object here
@@ -24,7 +25,11 @@ if config.config_file_name is not None:
 # from myapp import mymodel
 # target_metadata = mymodel.Base.metadata
 target_metadata = Base.metadata
-config.set_main_option("sqlalchemy.url", str(get_settings().database_url))
+_settings = get_settings()
+# migrations go over a direct connection when there is one, poolers and DDL do not mix well
+config.set_main_option(
+    "sqlalchemy.url", _settings.migration_database_url or str(_settings.database_url)
+)
 
 # other values from the config, defined by the needs of env.py,
 # can be acquired:
