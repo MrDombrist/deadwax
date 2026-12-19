@@ -15,8 +15,13 @@ shadows (three.js via react-three-fiber). All models below are published on Sket
 | Acoustic, concert | DD Acoustic Guitar | Igor Bistritski (discodancer) | https://sketchfab.com/models/4eeb8f55c0de4521af948a343094baa4 |
 | Hero shot (home page) | Pioneer PLX-1000 Turntable Ltd. (Remastered) | Mateusz Kołakowski (geppettoo) | https://sketchfab.com/models/147cd49228e24746a6a2b3c45440d989 |
 
-Some textures still carry the original brand logos. They are painted out before release,
-products in the shop carry Deadwax names
+Changes to the originals, as CC BY asks to note them: every model is optimized (see below),
+and on the belt drive the RCA and Yamaha marks are painted out of the base colour texture.
+Rebuilding that slot with `npm run models` brings them back, so paint them out again after it.
+Products in the shop carry Deadwax names
+
+The product photos in `frontend/public/products/` are studio renders of these same models,
+made with the builder scene, so they are covered by the same credits
 
 ## How to download (needs a free Sketchfab account)
 

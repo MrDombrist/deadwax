@@ -1,6 +1,7 @@
 import base64
 import hashlib
 import logging
+import mimetypes
 import re
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
@@ -25,6 +26,10 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name
 async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     yield
     await engine.dispose()
+
+
+# slim images have no /etc/mime.types, and the renders are webp
+mimetypes.add_type("image/webp", ".webp")
 
 
 def _site(dist: Path) -> tuple[str, list[str]]:

@@ -240,6 +240,8 @@ async def seed_hardware(session: AsyncSession) -> None:
             session.add(p)
         p.slug = slugify(f"{title} {sku}", max_length=160)
         p.title, p.subtitle, p.price_cents, p.specs = title, subtitle, price, specs
+        # studio render of the same model the builder shows, lives in frontend/public/products
+        p.image_url = f"/products/{specs['model3d']}.webp"
         p.description = f"{title}. {subtitle}. Set up and tested in our workshop before shipping"
         p.search_text = f"{kind.value} {' '.join(str(v) for v in specs.values())}"
     await session.flush()
